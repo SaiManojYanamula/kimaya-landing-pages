@@ -1,0 +1,13 @@
+{
+  "name": "kimaya-landing-page1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static landing page served locally via Node",
+  "scripts": {
+    "start": "http-server -p 3000 -c-1",
+    "dev": "http-server -p 3000 -c-1 -o"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
