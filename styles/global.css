@@ -1,0 +1,13 @@
+/* ==========================================================================
+   Kimaya Gynec & Fertility Center — Global Styles
+   
+   Project-level overrides and additions on top of the vendor theme.
+   Component-specific styles live in their own component CSS files.
+   ========================================================================== */
+
+/* Import variables */
+@import url('../styles/variables.css');
+
+/* ── Global Overrides ── */
+/* Add project-wide style overrides here as Kimaya customizations grow.
+   The base theme styles are provided by css/style.min.css (vendor). */
