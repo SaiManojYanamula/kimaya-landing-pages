@@ -9,14 +9,11 @@
         { name: 'header', path: 'components/header/header.html' },
         { name: 'hero', path: 'components/hero/hero.html' },
         { name: 'about', path: 'components/about/about.html' },
-        { name: 'partners', path: 'components/partners/partners.html' },
         { name: 'how-it-works', path: 'components/how-it-works/how-it-works.html' },
         { name: 'services', path: 'components/services/services.html' },
         { name: 'why-choose-us', path: 'components/why-choose-us/why-choose-us.html' },
         { name: 'doctors', path: 'components/doctors/doctors.html' },
         { name: 'testimonials', path: 'components/testimonials/testimonials.html' },
-        { name: 'blog', path: 'components/blog/blog.html' },
-        { name: 'marquee', path: 'components/marquee/marquee.html' },
         { name: 'footer', path: 'components/footer/footer.html' }
     ];
 
