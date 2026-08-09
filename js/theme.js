@@ -1,14 +1,15 @@
-// Immediately apply the theme based on localStorage
-
+/**
+ * Kimaya Landing Page — Theme Switcher
+ * Manages Dark Mode / Light Mode state via localStorage.
+ */
 (function() {
   const darkMode = localStorage.getItem('darkMode');
   const themeClass = darkMode === 'enabled' ? 'dark-mode' : 'light-mode';
 
-  // Apply the theme class to the document immediately
+  // Immediately set theme class on document element before DOM render
   document.documentElement.className = themeClass;
 
-  // Wait for DOMContentLoaded to set up event listeners
-  document.addEventListener('DOMContentLoaded', () => {
+  function initThemeControls() {
       const darkModeToggle = document.getElementById('dark-mode-toggle');
       const lightModeToggle = document.getElementById('light-mode-toggle');
 
@@ -19,6 +20,7 @@
       };
 
       const updateToggleButtons = (isDarkMode) => {
+          if (!darkModeToggle || !lightModeToggle) return;
           if (isDarkMode) {
               darkModeToggle.classList.remove('activate');
               lightModeToggle.classList.add('activate');
@@ -28,13 +30,20 @@
           }
       };
 
-      // Initial activation based on current theme
       updateToggleButtons(themeClass === 'dark-mode');
 
-      // Add event listeners if elements are present
       if (darkModeToggle && lightModeToggle) {
           darkModeToggle.addEventListener('click', () => toggleMode(true));
           lightModeToggle.addEventListener('click', () => toggleMode(false));
       }
-  });
+  }
+
+  if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initThemeControls);
+  } else {
+      initThemeControls();
+  }
+  
+  // Re-bind when components finish loading
+  document.addEventListener('components-loaded', initThemeControls);
 })();
