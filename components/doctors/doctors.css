@@ -1,2 +1,9 @@
 /* Doctors Component Styles */
 /* Base styles provided by css/style.min.css (.team-section-ten, etc.) */
+
+/* Reduce gap between metrics and doctors on desktop */
+@media (min-width: 992px) {
+    #doctors.team-section-ten {
+        padding-top: 40px !important;
+    }
+}

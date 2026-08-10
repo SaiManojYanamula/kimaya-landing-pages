@@ -1,2 +1,9 @@
 /* About Component Styles */
 /* Base about section styles are provided by css/style.min.css (.about-section-ten, etc.) */
+
+/* Reduce gap between metrics and doctors section on desktop */
+@media (min-width: 992px) {
+    #about.about-section-ten {
+        padding-bottom: 20px !important;
+    }
+}
