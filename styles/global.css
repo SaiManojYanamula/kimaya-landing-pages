@@ -11,3 +11,8 @@
 /* ── Global Overrides ── */
 /* Add project-wide style overrides here as Kimaya customizations grow.
    The base theme styles are provided by css/style.min.css (vendor). */
+
+/* Utility: compact section spacing */
+.section-sm {
+    padding: 40px 0;
+}
