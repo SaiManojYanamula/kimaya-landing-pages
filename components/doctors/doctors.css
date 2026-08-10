@@ -7,3 +7,10 @@
         padding-top: 40px !important;
     }
 }
+
+/* Book Consultation button inside doctor cards */
+.doctor-book-btn {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+}
