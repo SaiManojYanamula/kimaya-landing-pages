@@ -1,67 +1,91 @@
 <!-- Footer -->
-<footer id="contact" class="footer-ten">
-    <div class="container">
-        <div class="footer-top">
+<footer id="contact" class="kimaya-footer">
 
-            <div class="row g-4">
+    <!-- Decorative Background Elements -->
+    <img src="images/plus-bg.png" alt="" class="kf-deco kf-deco--cross" aria-hidden="true">
+    <img src="images/footer-bg-14.png" alt="" class="kf-deco kf-deco--flower" aria-hidden="true">
 
-                <div class="col-xl-6 col-md-6 d-flex">
-                    <div class="footer-widget footer-about flex-fill">
-                        <div>
-                            <div class="footer-logo">
-                                <a href="index.html"><img src="images/logoasa.png" alt="logo" class="img-fluid"></a>
-                            </div>
-                            <p>Begin your parenthood journey with compassionate experts and advanced fertility care tailored just for you.</p>
-                        </div>
-                        <div>
-                            <a href="booking.html" class="btn btn-secondary" data-action="booking"><i class="isax isax-calendar-edit me-2"></i>Book Consultation</a>
-                        </div>
-                    </div>
+    <!-- ══════════════════════════════════════════
+         LEVEL 1 — THREE COLUMN CONTENT
+    ══════════════════════════════════════════ -->
+    <div class="kf-main">
+        <div class="kf-inner">
+
+            <!-- Column 1 — Brand -->
+            <div class="kf-col kf-col--brand">
+                <div class="kf-logo">
+                    <a href="index.html">
+                        <img src="images/logoasa.png" alt="Kimaya Gynec & Fertility Center" class="kf-logo__img">
+                    </a>
                 </div>
-
-                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6 d-flex">
-
-                    <!-- Footer Widget -->
-                    <div class="footer-widget">
-                        <h5 class="footer-title">Company</h5>
-                        <ul class="footer-menu">
-                            <li><a href="about-us.html">About</a></li>
-                            <li><a href="contact-us.html">Contact Us</a></li>
-                            <li><a href="hospitals.html">Hospitals</a></li>
-                            <li><a href="speciality.html">Specialities</a></li>
-                        </ul>
-                    </div>
-                    <!-- Footer Widget End -->
-
-                </div>
-
-                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6">
-
-                    <!-- Footer Widget -->
-                    <div class="footer-widget">
-                        <h5 class="footer-title">Our Services</h5>
-                        <ul class="footer-menu">
-                            <li><a href="speciality.html">Fertility Consultation</a></li>
-                            <li><a href="speciality.html">IVF & ICSI Treatments</a></li>
-                            <li><a href="speciality.html">IUI Procedures</a></li>
-                            <li><a href="speciality.html">Egg Freezing</a></li>
-                            <li><a href="speciality.html">Genetic Testing</a></li>
-                        </ul>
-                    </div>
-                    <!-- Footer Widget End -->
-
-                </div>
-
+                <p class="kf-brand__desc">
+                    Begin your parenthood journey with compassionate experts and advanced fertility care tailored just for you.
+                </p>
             </div>
+
+            <!-- Column 2 — Find Us -->
+            <div class="kf-col kf-col--location">
+                <h5 class="kf-col__heading">Find Us</h5>
+                <div class="kf-map-wrap">
+                    <iframe
+                        class="kf-map"
+                        src="https://maps.google.com/maps?q=17.469186996664284,78.4169868132228&z=15&output=embed"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Kimaya Gynec & Fertility Center Location"
+                        aria-label="Google Map showing Kimaya Gynec & Fertility Center location">
+                    </iframe>
+                </div>
+                <p class="kf-address">
+                    <svg class="kf-address__icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    Kimaya Gynec &amp; Fertility Center, Hyderabad
+                </p>
+            </div>
+
+            <!-- Column 3 — Our Services -->
+            <div class="kf-col kf-col--services">
+                <h5 class="kf-col__heading">Our Services</h5>
+                <ul class="kf-services-list">
+                    <li><a href="speciality.html">Fertility Consultation</a></li>
+                    <li><a href="speciality.html">IVF &amp; ICSI Treatments</a></li>
+                    <li><a href="speciality.html">IUI Procedures</a></li>
+                    <li><a href="speciality.html">Egg Freezing</a></li>
+                    <li><a href="speciality.html">Genetic Testing</a></li>
+                </ul>
+            </div>
+
         </div>
-        <div class="footer-bottom">
-            <div class="copyright">
-                <p class="copyright-text">Copyright © 2026 Doccure. All Rights Reserved</p>
-            </div>	
-        </div>	
     </div>
 
-    <img src="images/plus-bg.png" alt="icon" class="footer-bg-01">
-    <img src="images/footer-bg-14.png" alt="icon" class="footer-bg-02">
+    <!-- ══════════════════════════════════════════
+         LEVEL 2 — NAVIGATION ROW
+    ══════════════════════════════════════════ -->
+    <nav class="kf-nav" aria-label="Footer navigation">
+        <ul class="kf-nav__list">
+            <li><a href="about-us.html" class="kf-nav__link">About Us</a></li>
+            <li class="kf-nav__sep" aria-hidden="true">|</li>
+            <li><a href="contact-us.html" class="kf-nav__link">Contact Us</a></li>
+            <li class="kf-nav__sep" aria-hidden="true">|</li>
+            <li><a href="hospitals.html" class="kf-nav__link">Hospitals</a></li>
+            <li class="kf-nav__sep" aria-hidden="true">|</li>
+            <li><a href="speciality.html" class="kf-nav__link">Specialists</a></li>
+        </ul>
+    </nav>
+
+    <!-- ══════════════════════════════════════════
+         LEVEL 3 — COPYRIGHT ROW
+    ══════════════════════════════════════════ -->
+    <div class="kf-bottom">
+        <hr class="kf-divider" aria-hidden="true">
+        <div class="kf-bottom__inner">
+            <p class="kf-copyright">
+                Copyright &copy; 2026 Kimaya Gynec &amp; Fertility Center. All Rights Reserved.
+            </p>
+        </div>
+    </div>
+
 </footer>
 <!-- Footer End -->
