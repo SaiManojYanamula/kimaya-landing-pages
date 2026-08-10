@@ -1,2 +1,7 @@
 /* Hero Component Styles */
 /* Base hero styles are provided by css/style.min.css (.banner-section-ten, etc.) */
+
+/* Pull the hero section closer to the navbar */
+.banner-section-ten {
+    padding-top: 30px !important;
+}

@@ -50,6 +50,47 @@
                 }
             });
         }
+
+        // Smooth scroll for nav anchor links
+        $(document).off('click', '.nav-scroll-link').on('click', '.nav-scroll-link', function(e) {
+            var target = $(this).attr('href');
+            if (!target || target === '#') return;
+            var $target = $(target);
+            if ($target.length === 0) return;
+            e.preventDefault();
+
+            // Close mobile drawer if open
+            $('html').removeClass('menu-opened');
+            $('.sidebar-overlay').removeClass('opened');
+            $('.main-wrapper').removeClass('slide-nav');
+
+            // Calculate offset to account for sticky header height
+            var headerHeight = $('header').outerHeight() || 80;
+            var scrollTop = $target.offset().top - headerHeight - 16;
+
+            $('html, body').animate({ scrollTop: scrollTop }, 600, 'swing');
+        });
+
+        // Highlight active nav item on scroll using IntersectionObserver
+        var sectionIds = ['home', 'about', 'doctors', 'services', 'contact'];
+        var observerOptions = { root: null, rootMargin: '-40% 0px -55% 0px', threshold: 0 };
+
+        if ('IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        var id = entry.target.id;
+                        $('.main-nav li').removeClass('active');
+                        $('.main-nav a[href="#' + id + '"]').closest('li').addClass('active');
+                    }
+                });
+            }, observerOptions);
+
+            sectionIds.forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el) observer.observe(el);
+            });
+        }
     }
 
     $(document).ready(initNavigation);
