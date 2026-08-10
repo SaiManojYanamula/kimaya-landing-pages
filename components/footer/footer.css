@@ -161,19 +161,17 @@
     gap: 12px;
 }
 
-.kf-services-list li a {
+.kf-services-list li {
     color: #f3e6f0;
-    text-decoration: none;
     font-size: 0.9rem;
     line-height: 1.4;
-    transition: color 0.25s ease, padding-left 0.25s ease;
     display: flex;
     align-items: center;
     justify-content: flex-start;
     gap: 8px;
 }
 
-.kf-services-list li a::before {
+.kf-services-list li::before {
     content: '';
     display: inline-block;
     width: 6px;
@@ -181,16 +179,6 @@
     border-radius: 50%;
     background: #ffb3cc;
     flex-shrink: 0;
-    transition: transform 0.25s ease;
-}
-
-.kf-services-list li a:hover {
-    color: #ffffff;
-    padding-left: 4px;
-}
-
-.kf-services-list li a:hover::before {
-    transform: scale(1.4);
 }
 
 /* ── LEVEL 2 — Navigation Row ───────────────────────────────────────────── */
@@ -366,15 +354,5 @@
 
     .kf-services-list {
         align-items: flex-start;
-    }
-
-    .kf-services-list li a {
-        justify-content: flex-start;
-        transition: color 0.25s ease, padding-left 0.25s ease;
-    }
-
-    .kf-services-list li a:hover {
-        padding-left: 4px;
-        padding-right: 0;
     }
 }
