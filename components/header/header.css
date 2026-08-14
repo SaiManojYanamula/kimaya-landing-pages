@@ -228,13 +228,13 @@ header.header.is-sticky .navbar-brand.logo img {
         max-height: 70px;
     }
 
-    /* Ensure CTA Button is visible, centered, and circular on mobile */
+    /* Ensure CTA Button is visible, positioned on the right beside the menu trigger, and circular on mobile */
     .header .header-nav .header-navbar-rht {
         display: flex !important;
-        margin: 0 !important;
         order: 2 !important;
-        flex: 1 !important;
-        justify-content: center !important;
+        flex: none !important;
+        margin-left: auto !important;
+        margin-right: 12px !important;
     }
 
     .header .header-navbar-rht .btn span {

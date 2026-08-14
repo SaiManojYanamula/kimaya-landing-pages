@@ -347,7 +347,11 @@
 @media (max-width: 991.98px) {
     .faq-header-block {
         position: static;
-        margin-bottom: 32px;
+        margin-bottom: 12px !important;
+    }
+
+    .faq-section .row.g-5 {
+        --bs-row-gap: 20px !important;
     }
 }
 
