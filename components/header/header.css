@@ -82,6 +82,10 @@ header.header.is-sticky .navbar-brand.logo img {
 
 /* ── Desktop Navigation Links (min-width: 992px) ── */
 @media (min-width: 992px) {
+    #mobile_btn {
+        display: none !important;
+    }
+
     .header .main-menu-wrapper {
         display: flex;
         align-items: center;
@@ -179,6 +183,11 @@ header.header.is-sticky .navbar-brand.logo img {
     .header .header-nav {
         padding: 8px 0;
         height: auto;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
     }
 
     .header .navbar-header {
@@ -187,11 +196,13 @@ header.header.is-sticky .navbar-brand.logo img {
         gap: 12px;
         width: auto !important;
         flex-direction: row !important;
+        order: 1 !important;
+        flex-shrink: 0 !important;
     }
 
     /* Mobile Hamburger Trigger */
     .header #mobile_btn {
-        display: inline-flex;
+        display: inline-flex !important;
         align-items: center;
         justify-content: center;
         width: 38px;
@@ -204,6 +215,7 @@ header.header.is-sticky .navbar-brand.logo img {
         border: 1px solid rgba(231, 166, 161, 0.25);
         transition: all 0.25s ease;
         margin: 0;
+        order: 3 !important;
     }
 
     .header #mobile_btn:hover {
@@ -216,15 +228,32 @@ header.header.is-sticky .navbar-brand.logo img {
         max-height: 70px;
     }
 
-    /* Ensure CTA Button is visible and compact on mobile */
+    /* Ensure CTA Button is visible, centered, and circular on mobile */
     .header .header-nav .header-navbar-rht {
         display: flex !important;
-        margin: 0;
+        margin: 0 !important;
+        order: 2 !important;
+        flex: 1 !important;
+        justify-content: center !important;
+    }
+
+    .header .header-navbar-rht .btn span {
+        display: none !important;
     }
 
     .header .header-navbar-rht .btn {
-        padding: 7px 14px;
-        font-size: 13px;
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 50% !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .header .header-navbar-rht .btn i {
+        font-size: 20px !important;
+        margin: 0 !important;
     }
 
     /* Slide-out Mobile Menu Drawer */
@@ -287,32 +316,6 @@ header.header.is-sticky .navbar-brand.logo img {
         width: 34px;
         height: 34px;
         font-size: 16px;
-    }
-
-    .header .header-navbar-rht .btn {
-        padding: 6px 12px;
-        font-size: 12px;
-    }
-
-    .header .header-navbar-rht .btn i {
-        font-size: 14px;
-    }
-}
-
-/* ── Extra Small Mobile Screens (max-width: 380px) ── */
-@media (max-width: 380px) {
-    .header .header-navbar-rht .btn span {
-        display: none;
-    }
-
-    .header .header-navbar-rht .btn {
-        padding: 8px 10px;
-        border-radius: 50%;
-    }
-
-    .header .header-navbar-rht .btn i {
-        margin: 0;
-        font-size: 15px;
     }
 }
 

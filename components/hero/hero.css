@@ -54,12 +54,12 @@
     /* The oval view for the pregnant woman image */
     .hero-circle-img {
         width: 130px;
-        height: 225px;
-        border-radius: 50%;
+        height: 290px; /* Increased height to reach down */
+        border-radius: 100px; /* Beautiful capsule/oval shape */
         overflow: hidden;
-        border: 3px solid #ffb3cc;
-        box-shadow: 0 4px 15px rgba(110, 61, 104, 0.25);
-        background-color: #fff;
+        border: none !important;
+        box-shadow: none !important;
+        background-color: transparent !important;
     }
 
     .hero-circle-img img {
@@ -84,7 +84,7 @@
 
     .hero-circle-img {
         width: 110px;
-        height: 190px;
+        height: 240px;
     }
 
     .banner-section-ten h1 {

@@ -14,3 +14,11 @@
     display: inline-flex;
     align-items: center;
 }
+
+/* Reduce doctor card image size and center it */
+.team-item-ten .team-img {
+    max-width: 250px !important;
+    margin: 0 auto 16px !important;
+    border-radius: 12px;
+    overflow: hidden;
+}
