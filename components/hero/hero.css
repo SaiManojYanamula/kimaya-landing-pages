@@ -7,6 +7,11 @@
     padding-top: 30px !important;
 }
 
+/* Push the Book Consultation button down */
+.banner-section-ten .banner-btns {
+    margin-top: 42px !important;
+}
+
 /* ── Circular Hero Image on Mobile ── */
 /* Hidden by default on desktop viewports */
 .banner-header-circle {
@@ -66,12 +71,8 @@
 
     /* Keep the Book Consultation button sitting cleanly at the bottom */
     .banner-btns {
-        margin-top: 20px;
+        margin-top: 36px !important;
         width: 100%;
-    }
-
-    .banner-user {
-        margin-top: 24px;
     }
 }
 
