@@ -23,19 +23,24 @@ html, body, .main-wrapper {
     padding: 40px 0;
 }
 
-/* ── Sticky CTA Widget — Theme 9 Colors ── */
+/* ── Sticky CTA Widget — Minimalist White Design ── */
 .sticky-cta-widget {
     position: fixed;
     z-index: 1040;
     display: flex;
-    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
 }
 
 .sticky-cta-widget .cta-item {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     text-decoration: none;
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    background: transparent !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     box-sizing: border-box;
 }
 
@@ -43,36 +48,42 @@ html, body, .main-wrapper {
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: transform 0.25s ease;
 }
 
 .sticky-cta-widget .cta-label {
     font-weight: 600;
 }
 
-/* Color palettes based on Theme 9 (Warm Purples & Pinks) */
+/* Hover state: scale the icon and add a soft background overlay */
+.sticky-cta-widget .cta-item:hover {
+    background: #F8FAFC !important;
+}
+
+.sticky-cta-widget .cta-item:hover .cta-icon {
+    transform: scale(1.1);
+}
+
+/* Individual Brand/Theme Colors for Text & Icons */
 .sticky-cta-widget .cta-whatsapp {
-    background: #F2ECF1;
-    color: #6E3D68;
+    color: #128C7E !important; /* Elegant WhatsApp Teal Green */
+}
+.sticky-cta-widget .cta-whatsapp .cta-icon i {
+    color: #128C7E !important;
 }
 
 .sticky-cta-widget .cta-appointment {
-    background: #E8DAE5;
-    color: #6E3D68;
+    color: #6E3D68 !important; /* Theme 9 Purple */
+}
+.sticky-cta-widget .cta-appointment .cta-icon i {
+    color: #6E3D68 !important;
 }
 
 .sticky-cta-widget .cta-maps {
-    background: #DDBED5;
-    color: #6E3D68;
+    color: #1A73E8 !important; /* Google Maps Directions Blue */
 }
-
-/* Hover active state (inverse colors for interactivity) */
-.sticky-cta-widget .cta-item:hover {
-    background: #6E3D68 !important;
-    color: #ffffff !important;
-}
-
-.sticky-cta-widget .cta-item:hover .cta-icon i {
-    color: #ffffff !important;
+.sticky-cta-widget .cta-maps .cta-icon i {
+    color: #1A73E8 !important;
 }
 
 /* Desktop Viewport Layout: Right-aligned, vertically centered */
@@ -82,33 +93,28 @@ html, body, .main-wrapper {
         top: 50%;
         transform: translateY(-50%);
         flex-direction: column;
-        width: 100px;
-        box-shadow: -4px 0 20px rgba(110, 61, 104, 0.12);
+        width: 96px;
+        box-shadow: -4px 0 25px rgba(110, 61, 104, 0.08);
         border-top-left-radius: 16px;
         border-bottom-left-radius: 16px;
+        border: 1px solid rgba(110, 61, 104, 0.08);
+        border-right: none;
+        padding: 6px 0;
     }
 
     .sticky-cta-widget .cta-item {
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 18px 10px;
+        padding: 16px 8px;
         width: 100%;
-        border-bottom: 1px solid rgba(110, 61, 104, 0.08);
-    }
-
-    .sticky-cta-widget .cta-item:last-child {
-        border-bottom: none;
+        gap: 6px;
     }
 
     .sticky-cta-widget .cta-icon i {
         font-size: 24px;
-        margin-bottom: 6px;
     }
 
     .sticky-cta-widget .cta-label {
         font-size: 11px;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.01em;
         line-height: 1.2;
     }
 }
@@ -121,52 +127,39 @@ html, body, .main-wrapper {
         bottom: 0;
         width: 100%;
         flex-direction: row;
-        box-shadow: 0 -4px 20px rgba(110, 61, 104, 0.12);
-        border-top: none;
-        background: #ffffff; /* Sits behind the 2px gap */
-        padding: 0;
-        gap: 2px; /* Thin gap between buttons */
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+        border-top: 1px solid #E2E8F0;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        padding: 8px 10px;
+        gap: 8px;
     }
 
     .sticky-cta-widget .cta-item {
         flex: 1;
-        flex-direction: column; /* Icon top, label bottom */
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        padding: 14px 6px;
-        border-top-left-radius: 16px !important;  /* Rounded top left corner */
-        border-top-right-radius: 16px !important; /* Rounded top right corner */
-        border-bottom-left-radius: 0px !important;  /* Flat bottom */
-        border-bottom-right-radius: 0px !important; /* Flat bottom */
-        border: none !important;
-    }
-
-    .sticky-cta-widget .cta-item:hover {
-        background: #6E3D68 !important;
-        color: #ffffff !important;
+        gap: 4px;
+        padding: 8px 4px;
+        border-radius: 12px !important; /* Subtle inner curved borders on hover overlay */
     }
 
     .sticky-cta-widget .cta-icon i {
-        font-size: 24px !important;
-        color: inherit !important; /* Inherit purple color from button */
+        font-size: 22px !important;
     }
 
     .sticky-cta-widget .cta-label {
         font-size: 11px !important;
-        color: inherit !important; /* Inherit purple color from button */
         font-weight: 600;
     }
 
     /* Shift scroll-to-top button up on mobile so it doesn't collide with the sticky bar */
     .progress-wrap {
-        bottom: 76px !important;
+        bottom: 84px !important;
         right: 20px !important;
     }
 
     /* Extra padding at bottom of wrapper so footer content remains viewable */
     .main-wrapper {
-        padding-bottom: 72px;
+        padding-bottom: 80px;
     }
 }
 
