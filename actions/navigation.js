@@ -52,12 +52,14 @@
         }
 
         // Smooth scroll for nav anchor links
-        $(document).off('click', '.nav-scroll-link').on('click', '.nav-scroll-link', function(e) {
+        $('.nav-scroll-link').off('click').on('click', function(e) {
             var target = $(this).attr('href');
             if (!target || target === '#') return;
             var $target = $(target);
             if ($target.length === 0) return;
+            
             e.preventDefault();
+            e.stopPropagation();
 
             // Close mobile drawer if open
             $('html').removeClass('menu-opened');
