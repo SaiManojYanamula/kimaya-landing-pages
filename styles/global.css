@@ -5,13 +5,19 @@
    Component-specific styles live in their own component CSS files.
    ========================================================================== */
 
-/* Import variables */
-@import url('../styles/variables.css');
+/* ── Prevent horizontal overflow from breaking sticky/fixed context ── */
+html, body, .main-wrapper {
+    overflow-x: clip;
+}
+
+/* Fallback for older browsers where overflow-x: clip is not supported */
+@supports not (overflow-x: clip) {
+    html, body, .main-wrapper {
+        overflow-x: hidden;
+    }
+}
 
 /* ── Global Overrides ── */
-/* Add project-wide style overrides here as Kimaya customizations grow.
-   The base theme styles are provided by css/style.min.css (vendor). */
-
 /* Utility: compact section spacing */
 .section-sm {
     padding: 40px 0;

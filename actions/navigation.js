@@ -91,6 +91,19 @@
                 if (el) observer.observe(el);
             });
         }
+
+        // Sticky Header scroll state handler
+        function handleStickyHeader() {
+            var $header = $('header.header, .header-ten');
+            if ($(window).scrollTop() > 10) {
+                $header.addClass('is-sticky header-sticky');
+            } else {
+                $header.removeClass('is-sticky header-sticky');
+            }
+        }
+
+        $(window).off('scroll.stickyHeader resize.stickyHeader').on('scroll.stickyHeader resize.stickyHeader', handleStickyHeader);
+        handleStickyHeader();
     }
 
     $(document).ready(initNavigation);
