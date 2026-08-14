@@ -350,3 +350,12 @@
         margin-bottom: 32px;
     }
 }
+
+/* Spacing optimization for Patient Stories section containing only the scrolling track */
+#stories-section.testimonial-section-ten {
+    padding-bottom: 10px !important;
+}
+
+#stories-section.testimonial-section-ten .achievements-track-wrapper {
+    margin-bottom: 0 !important;
+}
