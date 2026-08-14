@@ -11,3 +11,8 @@
     padding-bottom: 0 !important;
     margin-bottom: 0 !important;
 }
+
+/* Add a clean spacing gap between the Terms grid and the About content */
+.about-section-ten .about-sec {
+    margin-top: 16px !important;
+}
