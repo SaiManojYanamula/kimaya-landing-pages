@@ -124,6 +124,96 @@ header.header.is-sticky .navbar-brand.logo img {
         color: #CB928D !important;
         font-weight: 600;
     }
+
+    /* Desktop Dropdown Submenu */
+    .header .main-nav li.has-submenu {
+        position: relative;
+    }
+
+    .header .main-nav li.has-submenu > .submenu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 220px;
+        background: #ffffff;
+        box-shadow: 0 10px 30px rgba(110, 61, 104, 0.12);
+        border-radius: 12px;
+        padding: 10px 0;
+        margin-top: 0;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+        list-style: none;
+        z-index: 1000;
+        border: 1px solid rgba(231, 166, 161, 0.25);
+    }
+
+    /* Invisible hover bridge to prevent mouse leave gap */
+    .header .main-nav li.has-submenu > .submenu::before {
+        content: '';
+        position: absolute;
+        top: -15px;
+        left: 0;
+        right: 0;
+        height: 15px;
+        background: transparent;
+    }
+
+    .header .main-nav li.has-submenu:hover > .submenu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .header .main-nav li.has-submenu > .submenu li {
+        display: block;
+        margin: 0;
+        padding: 0;
+    }
+
+    .header .main-nav li.has-submenu > .submenu li a {
+        display: block;
+        padding: 9px 20px !important;
+        font-size: 14px;
+        color: #334155;
+        text-decoration: none;
+        transition: background 0.2s ease, color 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .header .main-nav li.has-submenu > .submenu li a:hover {
+        background: rgba(231, 166, 161, 0.12);
+        color: #6E3D68 !important;
+    }
+}
+
+/* Mobile Submenu Styling (max-width: 991.98px) */
+@media (max-width: 991.98px) {
+    .header .main-nav li.has-submenu > .submenu {
+        display: none;
+        list-style: none;
+        padding-left: 14px;
+        margin: 6px 0 12px 10px;
+        border-left: 2px solid #E7A6A1;
+    }
+
+    .header .main-nav li.has-submenu > .submenu li {
+        display: block;
+        margin: 6px 0;
+    }
+
+    .header .main-nav li.has-submenu > .submenu li a {
+        font-size: 14px;
+        color: #475569;
+        padding: 6px 12px !important;
+        display: block;
+        text-decoration: none;
+    }
+
+    .header .main-nav li.has-submenu > .submenu li a:hover {
+        color: #6E3D68 !important;
+    }
 }
 
 /* ── Right-Side Action / Consultation Button ── */

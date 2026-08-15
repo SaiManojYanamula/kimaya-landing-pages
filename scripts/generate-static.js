@@ -464,6 +464,7 @@ function compileStaticPages() {
         });
         
         html = html.replaceAll('src="images/', 'src="../images/');
+        html = html.replaceAll('href="images/', 'href="../images/');
         html = html.replaceAll('src="vendor/', 'src="../vendor/');
         html = html.replaceAll('src="js/', 'src="../js/');
         html = html.replaceAll('src="actions/', 'src="../actions/');
