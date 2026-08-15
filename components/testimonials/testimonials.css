@@ -51,28 +51,29 @@
     animation-play-state: paused;
 }
 
-/* Individual achievement circle */
+/* Individual achievement rectangle */
 .ach-item {
     flex-shrink: 0;
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
+    width: 160px; /* 4:3 aspect ratio matching the image frames */
+    height: 120px;
+    border-radius: 12px; /* rounded rectangle corners */
     overflow: hidden;
-    border: 3px solid rgba(var(--primary-rgb, 233,106,117), 0.25);
-    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    border: 2px solid rgba(var(--primary-rgb, 233,106,117), 0.15);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
     background: #fff;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .ach-item:hover {
-    transform: scale(1.1);
+    transform: scale(1.05);
     box-shadow: 0 8px 28px rgba(0,0,0,0.14);
 }
 
 .ach-item img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: cover; /* fill the rectangle frame edge-to-edge */
+    padding: 0; /* remove padding to match the image ratio perfectly */
 }
 
 /* Keyframes */

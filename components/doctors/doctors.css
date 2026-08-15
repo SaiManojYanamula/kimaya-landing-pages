@@ -22,3 +22,9 @@
     border-radius: 12px;
     overflow: hidden;
 }
+
+.team-item-ten .team-img img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: cover;
+}
