@@ -9,7 +9,7 @@ const treatments = {
       "title": "Private, Compassionate MTP Care Begins Here",
       "description": "Receive confidential medical guidance and supportive gynecological care in a safe, respectful and non-judgmental environment.",
       "ctaText": "Book Confidential Consultation",
-      "image": "images/banner-15.png"
+      "image": "images/hero-section-images/mtp.svg"
     },
     "aboutIntro": {
       "subtitle": "Confidential Care",
@@ -160,7 +160,7 @@ const treatments = {
       "title": "Your Journey to Parenthood Begins Here",
       "description": "Take the first step toward understanding your fertility with personalized evaluation, compassionate care and expert guidance.",
       "ctaText": "Book Fertility Consultation",
-      "image": "images/banner-04.png"
+      "image": "images/hero-section-images/fertility.svg"
     },
     "aboutIntro": {
       "subtitle": "Fertility Care",
@@ -323,7 +323,7 @@ const treatments = {
       "title": "Find the Right Care for Uterine Fibroids",
       "description": "Get evaluated for heavy periods, pelvic pain and other fibroid-related concerns with personalized gynecological care.",
       "ctaText": "Book Fibroid Consultation",
-      "image": "images/banner-04.png"
+      "image": "images/hero-section-images/uterus.svg"
     },
     "aboutIntro": {
       "subtitle": "Fibroid Care",
@@ -479,7 +479,7 @@ const treatments = {
       "title": "Considering Hysterectomy? Understand Your Options",
       "description": "Get a detailed gynecological evaluation and understand why surgery may be recommended and what treatment options may be appropriate.",
       "ctaText": "Book Surgical Consultation",
-      "image": "images/banner-04.png"
+      "image": "images/hero-section-images/hestorectomy.svg"
     },
     "aboutIntro": {
       "subtitle": "Surgical Care",
@@ -647,7 +647,7 @@ const treatments = {
       "title": "Fibroid Removal With Uterus-Preserving Care",
       "description": "Understand whether myomectomy may be an appropriate treatment option for your uterine fibroids.",
       "ctaText": "Book Myomectomy Consultation",
-      "image": "images/banner-04.png"
+      "image": "images/hero-section-images/mtectomy.svg"
     },
     "aboutIntro": {
       "subtitle": "Myomectomy Care",
@@ -815,7 +815,7 @@ const treatments = {
       "title": "Personalized Women’s Care With Dr. Samhitha Alukur",
       "description": "Consult at Kimaya Gynec & Fertility Center for gynecology, fertility, pregnancy and women’s health concerns.",
       "ctaText": "Book Consultation",
-      "image": "images/banner-04.png"
+      "image": "images/hero-section-images/dr campain.svg"
     },
     "aboutIntro": {
       "subtitle": "Dr. Samhitha Alukur",
@@ -966,7 +966,7 @@ const treatments = {
       "title": "Women’s Health Care for Every Stage of Life",
       "description": "From irregular periods and PCOS to pregnancy and menopause, get personalized gynecological care for your concerns.",
       "ctaText": "Book Gynecology Consultation",
-      "image": "images/banner-04.png"
+      "image": "images/hero-section-images/generic camp.svg"
     },
     "aboutIntro": {
       "subtitle": "General Gynecology",
