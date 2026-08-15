@@ -1,0 +1,18 @@
+/* About Component Styles */
+/* Base about section styles are provided by css/style.min.css (.about-section-ten, etc.) */
+
+/* Reduce gap between metrics and doctors section on all screen sizes */
+#about.about-section-ten {
+    padding-bottom: 20px !important;
+}
+
+/* Remove extra padding bottom from the About section layout wrapper */
+.about-section-ten .section-bottom {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Add a clean spacing gap between the Terms grid and the About content */
+.about-section-ten .about-sec {
+    margin-top: 16px !important;
+}

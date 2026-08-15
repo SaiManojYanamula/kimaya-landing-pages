@@ -33,29 +33,43 @@
             $('.main-wrapper').removeClass('slide-nav');
         });
 
-        // Responsive submenu toggles on mobile devices
-        if ($(window).width() <= 991) {
-            $('.main-nav a').off('click').on('click', function(e) {
-                if ($(this).parent().hasClass('has-submenu')) {
-                    e.preventDefault();
-                    if ($(this).hasClass('submenu')) {
-                        $(this).removeClass('submenu');
-                        $(this).next('ul').slideUp(350);
-                    } else {
-                        $('ul', $(this).parents('ul:first')).slideUp(350);
-                        $('a', $(this).parents('ul:first')).removeClass('submenu');
-                        $(this).next('ul').slideDown(350);
-                        $(this).addClass('submenu');
-                    }
+        // Navigation link click handling (Submenu toggle on mobile + Smooth scroll for anchors)
+        $(document).off('click', '.main-nav a').on('click', '.main-nav a', function(e) {
+            var $parentLi = $(this).closest('li');
+            
+            // On mobile viewports, toggle dropdown submenu when clicking parent item
+            if ($(window).width() < 992 && $parentLi.hasClass('has-submenu') && $(this).parent().hasClass('has-submenu')) {
+                e.preventDefault();
+                e.stopPropagation();
+                var $submenu = $parentLi.children('.submenu');
+                
+                if ($submenu.is(':visible')) {
+                    $submenu.slideUp(300);
+                    $parentLi.removeClass('submenu-open');
+                } else {
+                    $('.main-nav .submenu').slideUp(300);
+                    $('.main-nav .has-submenu').removeClass('submenu-open');
+                    $submenu.slideDown(300);
+                    $parentLi.addClass('submenu-open');
                 }
-            });
-        }
+                return false;
+            }
 
-        // Smooth scroll for nav anchor links
-        $('.nav-scroll-link').off('click').on('click', function(e) {
             var target = $(this).attr('href');
             if (!target || target === '#') return;
-            var $target = $(target);
+
+            // Allow standard page navigation for external links (e.g., ../fertility/) or cross-page anchors (../#about)
+            if (target.indexOf('#') === -1 || target.indexOf('../#') === 0 || target.indexOf('./#') === 0) {
+                // Close mobile drawer on navigation
+                $('html').removeClass('menu-opened');
+                $('.sidebar-overlay').removeClass('opened');
+                $('.main-wrapper').removeClass('slide-nav');
+                window.location.href = target;
+                return;
+            }
+
+            var hash = target.substring(target.indexOf('#'));
+            var $target = $(hash);
             if ($target.length === 0) return;
             
             e.preventDefault();
