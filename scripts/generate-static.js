@@ -405,8 +405,8 @@ function compileStaticPages() {
         if (item.faqs && item.faqs.list) {
             // FAQs Intro Text
             html = html.replace(
-                /<p class="faq-intro-text">Have questions about fertility treatments\? Here are answers to the most common queries\.<\/p>/i,
-                `<p class="faq-intro-text">${item.faqs.intro}</p>`
+                /<p>Have more questions\? Our specialists are happy to help you understand your fertility journey\.<\/p>/i,
+                `<p>${item.faqs.intro}</p>`
             );
 
             // Rebuild Accordions
@@ -428,11 +428,15 @@ function compileStaticPages() {
                 </div>`;
             }).join('\n');
 
-            // Replace accordion content
-            html = html.replace(
-                /<div class="accordion faq-accordion-ten" id="kimayaFAQ">[\s\S]*?<\/div>/i,
-                `<div class="accordion faq-accordion-ten" id="kimayaFAQ">\n${faqsHtml}\n</div>`
-            );
+            const startStr = '<!-- Right: Accordion -->';
+            const endStr = '<!-- /FAQ Section -->';
+            const faqStartIdx = html.indexOf(startStr);
+            const faqEndIdx = html.indexOf(endStr);
+            if (faqStartIdx !== -1 && faqEndIdx !== -1) {
+                const faqBlock = html.substring(faqStartIdx, faqEndIdx);
+                const replacementBlock = `<!-- Right: Accordion -->\n<div class="col-lg-8 wow fadeInRight" data-wow-duration="1s">\n<div class="accordion kimaya-faq-accordion" id="kimayaFAQ">\n${faqsHtml}\n</div>\n</div>\n</div>\n</div>\n`;
+                html = html.replace(faqBlock, replacementBlock);
+            }
         }
 
         const outputDir = path.join(BASE_DIR, key);
