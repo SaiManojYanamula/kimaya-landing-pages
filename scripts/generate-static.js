@@ -51,12 +51,13 @@ function compileStaticPages() {
             if (typeof WOW !== 'undefined') {
                 new WOW().init();
             }
-            if ($.fn.counterUp) {
-                $('.counter').counterUp({
-                    delay: 10,
-                    time: 2000
-                });
-            }
+            // Note: counterUp is intentionally NOT re-initialized here.
+            // On these static pages the .counter elements already exist in
+            // the HTML when vendor/js/script.min.js runs, so it initializes
+            // them itself. Calling .counterUp() again here races with that
+            // first call (both bind competing waypoint handlers that fight
+            // over the same jQuery .data() countdown state) and leaves every
+            // counter frozen at 0.
             if ($.fn.slick && $('.testimonial-slider-ten').length > 0) {
                 if (!$('.testimonial-slider-ten').hasClass('slick-initialized')) {
                     $('.testimonial-slider-ten').slick({
@@ -324,25 +325,37 @@ function compileStaticPages() {
                 /<h2 class="section-title">Why Families Trust Us<\/h2>/i,
                 `<h2 class="section-title">${item.whyChooseUs.heading}</h2>`
             );
-            // Points
-            const defaultPoints = [
-                { title: 'Expert Specialists', desc: 'Our team of fertility and laparoscopic experts has decades of combined experience\\.' },
-                { title: 'Customized Treatment Plans', desc: 'No two fertility journeys are alike; we build care paths tailored to your health goals\\.' },
-                { title: 'Advanced Diagnostics', desc: 'Equipped with state-of-the-art labs and ultrasound scanning technologies\\.' },
-                { title: 'Empathetic Support', desc: 'We provide emotional guidance alongside medical care to keep you supported\\.' }
-            ];
-            defaultPoints.forEach((pt, idx) => {
-                if (item.whyChooseUs.points[idx]) {
-                    html = html.replace(
-                        new RegExp(`<h3 class="custom-title">${pt.title}<\/h3>`, 'i'),
-                        `<h3 class="custom-title">${item.whyChooseUs.points[idx].title}</h3>`
-                    );
-                    html = html.replace(
-                        new RegExp(`<p>${pt.desc}<\/p>`, 'i'),
-                        `<p>${item.whyChooseUs.points[idx].description}</p>`
-                    );
-                }
-            });
+
+            // Rebuild choose-us points grid
+            const chooseIcons = ['images/choose-05.svg', 'images/choose-06.svg', 'images/choose-07.svg', 'images/choose-08.svg'];
+            const pointsHtml = item.whyChooseUs.points.map((pt, idx) => `
+            <div class="col-lg-6 d-flex wow fadeInUp" data-wow-delay="0.2s" data-wow-duration="1s">
+                <div class="choose-item-ten flex-fill">
+                    <div class="choose-icon">
+                        <img src="${chooseIcons[idx % chooseIcons.length]}" alt="icon" class="img-fluid">
+                    </div>
+                    <div>
+                        <h3 class="custom-title">${pt.title}</h3>
+                        <p>${pt.description}</p>
+                    </div>
+                </div>
+            </div>
+            `).join('\n');
+
+            // Replace the choose-us grid row
+            const startStr = '<!-- Chooseus Section -->';
+            const endStr = '<!-- Chooseus Section End -->';
+            const chooseStartIdx = html.indexOf(startStr);
+            const chooseEndIdx = html.indexOf(endStr);
+            if (chooseStartIdx !== -1 && chooseEndIdx !== -1) {
+                const chooseSectionHtml = html.substring(chooseStartIdx, chooseEndIdx);
+                // Replace everything inside <div class="row g-4"> ... </div> up to the bg images with pointsHtml
+                const replacedSection = chooseSectionHtml.replace(
+                    /<div class="row g-4">[\s\S]*?<\/div>\s*<\/div>\s*<img/i,
+                    `<div class="row g-4">\n${pointsHtml}\n</div>\n</div>\n<img`
+                );
+                html = html.replace(chooseSectionHtml, replacedSection);
+            }
         }
 
         // --- SECTION 8: PATIENT STORIES ---

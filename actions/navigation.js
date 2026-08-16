@@ -34,6 +34,10 @@
         });
 
         // Navigation link click handling (Submenu toggle on mobile + Smooth scroll for anchors)
+        // Strip any handlers bound directly to the links themselves (e.g. the legacy
+        // submenu toggle in vendor/js/script.min.js), since that one fights this
+        // delegated handler and causes the submenu to open then immediately close.
+        $('.main-nav a').off('click');
         $(document).off('click', '.main-nav a').on('click', '.main-nav a', function(e) {
             var $parentLi = $(this).closest('li');
             
