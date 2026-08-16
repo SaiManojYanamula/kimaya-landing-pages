@@ -173,6 +173,10 @@ function compileStaticPages() {
 
         // --- SECTION 3: ABOUT US (DETAILED) ---
         if (item.aboutDetailed) {
+            // Family photo (trust image)
+            if (item.aboutDetailed.image) {
+                html = html.replaceAll('images/about-05.png', item.aboutDetailed.image);
+            }
             // Heading
             html = html.replace(
                 /<h2 class="section-title">Your Trusted Partner in Fertility Care<\/h2>/i,

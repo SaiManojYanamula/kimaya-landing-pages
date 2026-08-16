@@ -23,6 +23,7 @@
       }
     },
     "aboutDetailed": {
+      "image": "images/trusted-pages/mtp.svg",
       "heading": "Supportive Care When You Need It Most",
       "body": "Our approach focuses on privacy, safety and individualized medical care. Your gynecologist evaluates your pregnancy, medical history and overall health before discussing appropriate next steps.",
       "features": [
@@ -174,6 +175,7 @@
       }
     },
     "aboutDetailed": {
+      "image": "images/trusted-pages/fertility.svg",
       "heading": "Your Trusted Partner in Fertility Care",
       "body": "Every fertility journey is different. We focus on understanding the factors affecting conception and creating a personalized plan based on your individual circumstances.",
       "features": [
@@ -337,6 +339,7 @@
       }
     },
     "aboutDetailed": {
+      "image": "images/trusted-pages/uterus-fibroids.svg",
       "heading": "Your Trusted Partner in Fibroid Care",
       "body": "From diagnosis to treatment planning, Kimaya provides individualized gynecological care for women experiencing uterine fibroids and related symptoms.",
       "features": [
@@ -493,6 +496,7 @@
       }
     },
     "aboutDetailed": {
+      "image": "images/trusted-pages/hysterectomy.svg",
       "heading": "Trusted Gynecological Surgical Care",
       "body": "Our approach begins with understanding your symptoms, diagnosis, medical history and previous reports before discussing whether surgery may be appropriate.",
       "features": [
@@ -661,6 +665,7 @@
       }
     },
     "aboutDetailed": {
+      "image": "images/trusted-pages/myomectomy.svg",
       "heading": "Your Trusted Partner in Fibroid Surgery",
       "body": "The right fibroid treatment depends on the size, number and location of fibroids, your symptoms, overall health and future pregnancy plans.",
       "features": [
@@ -829,6 +834,7 @@
       }
     },
     "aboutDetailed": {
+      "image": "images/trusted-pages/samhitha-campaign.svg",
       "heading": "Meet Dr. Samhitha Alukur",
       "body": "At Kimaya Gynec & Fertility Center, the focus is on understanding each patient’s concerns, providing appropriate evaluation and creating an individualized care plan.",
       "features": [
@@ -980,6 +986,7 @@
       }
     },
     "aboutDetailed": {
+      "image": "images/trusted-pages/generic-gynecology.svg",
       "heading": "Your Trusted Partner in Women’s Health",
       "body": "Whether you’re experiencing menstrual problems, pelvic discomfort, PCOS or another concern, our goal is to identify the cause and guide you toward appropriate care.",
       "features": [
