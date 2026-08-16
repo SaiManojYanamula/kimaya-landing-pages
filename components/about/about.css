@@ -16,3 +16,36 @@
 .about-section-ten .about-sec {
     margin-top: 16px !important;
 }
+
+/* Re-enable the "About Us - Detailed" family photo + experience badge on
+   mobile. The base theme (css/style.min.css) sets `.about-img-ten { display:
+   none; }` below 575.98px, which removes the image entirely on most phones.
+   Also scale the badge down so it doesn't overflow the narrow viewport. */
+@media (max-width: 575.98px) {
+    .about-img-ten {
+        display: block !important;
+        max-width: 320px;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-bottom: 30px !important;
+    }
+
+    .about-img-ten .about-exp {
+        width: 120px;
+        height: 120px;
+        font-size: 32px;
+        top: -20px;
+        right: -10px;
+    }
+
+    .about-img-ten .about-exp span {
+        font-size: 13px;
+    }
+
+    .about-img-ten .card-shape {
+        width: 150px;
+        height: 150px;
+        top: -30px;
+        right: -25px;
+    }
+}
