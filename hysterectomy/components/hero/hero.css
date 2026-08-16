@@ -25,6 +25,14 @@
     }
 }
 
+/* Individual campaign pages only: shift the hero image right, leaving the
+   homepage untouched (scoped via body.campaign-page). */
+@media (min-width: 992px) {
+    body.campaign-page .banner-img-desktop .banner-image {
+        transform: translateX(20%);
+    }
+}
+
 /* Mobile & Tablet styles (under 992px width) */
 @media (max-width: 991px) {
     /* Hide the large desktop banner image container */

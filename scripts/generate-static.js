@@ -108,6 +108,10 @@ function compileStaticPages() {
 
         console.log(`Generating page for: ${key}`);
 
+        // Mark generated campaign pages so component CSS can target them
+        // without affecting the homepage, which shares the same components.
+        html = html.replace('<body class="theme-9">', '<body class="theme-9 campaign-page">');
+
         // Update Title & Meta Description
         html = html.replace(/<title>.*?<\/title>/i, `<title>${item.title}</title>`);
         html = html.replace(/<meta name="description" content=".*?">/i, `<meta name="description" content="${item.metaDescription}">`);
