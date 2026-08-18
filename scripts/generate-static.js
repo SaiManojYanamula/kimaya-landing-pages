@@ -477,6 +477,12 @@ function compileStaticPages() {
         html = html.replaceAll('href="components/', 'href="components/');
         html = html.replaceAll('href="index.html', 'href="../index.html');
         html = html.replaceAll('href="booking.html', 'href="../booking.html');
+
+        // Keep the header logo pointing at the current campaign page rather
+        // than routing back to the homepage — each campaign page is meant to
+        // be a self-contained landing page for its ad traffic.
+        html = html.replace('<a href="../index.html" class="navbar-brand logo">', '<a href="index.html" class="navbar-brand logo">');
+        html = html.replace('<a href="../index.html" class="menu-logo">', '<a href="index.html" class="menu-logo">');
         html = html.replaceAll('href="#', 'href="../#');
         
         // Prefix links pointing to treatment sub-folders
