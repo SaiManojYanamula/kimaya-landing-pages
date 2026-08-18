@@ -483,8 +483,13 @@ function compileStaticPages() {
         // be a self-contained landing page for its ad traffic.
         html = html.replace('<a href="../index.html" class="navbar-brand logo">', '<a href="index.html" class="navbar-brand logo">');
         html = html.replace('<a href="../index.html" class="menu-logo">', '<a href="index.html" class="menu-logo">');
-        html = html.replaceAll('href="#', 'href="../#');
-        
+
+        // Keep in-page anchor links (Home/About/Services/Doctors/Contact in
+        // the header and footer nav) scrolling within the current campaign
+        // page — every treatment page already has its own #home, #about,
+        // #services, #doctors and #contact sections, so these should never
+        // be rewritten to point back at the homepage.
+
         // Prefix links pointing to treatment sub-folders
         Object.keys(treatmentsData).forEach(k => {
             html = html.replaceAll(`href="${k}/`, `href="../${k}/`);
