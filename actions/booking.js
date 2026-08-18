@@ -6,7 +6,7 @@
     "use strict";
 
     const BookingConfig = {
-        defaultDestination: 'https://wa.me/919100900099?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20more%20details%20and%20book%20a%20consultation.',
+        defaultDestination: 'https://wa.me/919550001640?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20more%20details%20and%20book%20a%20consultation.',
         modalId: '#booking-modal',
         useModal: false // Set to true when booking modal feature is added in the future
     };
