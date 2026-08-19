@@ -14,6 +14,7 @@ const components = [
     { name: 'how-it-works', path: 'components/how-it-works/how-it-works.html' },
     { name: 'services', path: 'components/services/services.html' },
     { name: 'why-choose-us', path: 'components/why-choose-us/why-choose-us.html' },
+    { name: 'scrolling-images', path: 'components/scrolling-images/scrolling-images.html' },
     { name: 'testimonials', path: 'components/testimonials/testimonials.html' },
     { name: 'footer', path: 'components/footer/footer.html' }
 ];

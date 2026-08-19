@@ -47,6 +47,7 @@
     <link rel="stylesheet" href="../components/services/services.css">
     <link rel="stylesheet" href="../components/why-choose-us/why-choose-us.css">
     <link rel="stylesheet" href="../components/doctors/doctors.css">
+    <link rel="stylesheet" href="../components/scrolling-images/scrolling-images.css">
     <link rel="stylesheet" href="../components/testimonials/testimonials.css">
     <link rel="stylesheet" href="../components/footer/footer.css">
 </head>
@@ -626,7 +627,16 @@
 <!-- Chooseus Section End -->
 
         <!-- ══════════════════════════════════════════════════
-     SECTION 1 — Doctor Achievements Scrolling Gallery
+     SCROLLING IMAGES COMPONENT
+     Two manually-scrollable image rows, shared by the
+     homepage and all 7 campaign landing pages:
+       SECTION 1 — Awards & Recognitions
+       SECTION 2 — Patient Stories
+     Arrow behaviour lives in actions/scroll-track.js
+     ══════════════════════════════════════════════════ -->
+
+<!-- ══════════════════════════════════════════════════
+     SECTION 1 — Doctor Achievements Gallery
      ══════════════════════════════════════════════════ -->
 <section class="achievements-section section">
     <div class="container">
@@ -637,31 +647,31 @@
         </div>
     </div>
 
-    <!-- Row 1 — scrolls left -->
-    <div class="achievements-track-wrapper">
-        <div class="achievements-track track-left" aria-label="Achievement awards row 1">
-            <!-- 6 images × 2 clones for seamless loop -->
-            <div class="ach-item"><img src="../images/achievements/17.svg" alt="Award 17"></div>
-            <div class="ach-item"><img src="../images/achievements/18.svg" alt="Award 18"></div>
-            <div class="ach-item"><img src="../images/achievements/19.svg" alt="Award 19"></div>
-            <div class="ach-item"><img src="../images/achievements/20.svg" alt="Award 20"></div>
-            <div class="ach-item"><img src="../images/achievements/21.svg" alt="Award 21"></div>
-            <div class="ach-item"><img src="../images/achievements/24.svg" alt="Award 24"></div>
-            <!-- clone set -->
-            <div class="ach-item" aria-hidden="true"><img src="../images/achievements/17.svg" alt=""></div>
-            <div class="ach-item" aria-hidden="true"><img src="../images/achievements/18.svg" alt=""></div>
-            <div class="ach-item" aria-hidden="true"><img src="../images/achievements/19.svg" alt=""></div>
-            <div class="ach-item" aria-hidden="true"><img src="../images/achievements/20.svg" alt=""></div>
-            <div class="ach-item" aria-hidden="true"><img src="../images/achievements/21.svg" alt=""></div>
-            <div class="ach-item" aria-hidden="true"><img src="../images/achievements/24.svg" alt=""></div>
+    <!-- Row 1 — manual scroll -->
+    <div class="scroll-track-controls">
+        <button type="button" class="scroll-arrow scroll-arrow-left" aria-label="Scroll awards left">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="achievements-track-wrapper">
+            <div class="achievements-track" aria-label="Achievement awards">
+                <div class="ach-item"><img src="../images/achievements/17.svg" alt="Award 17"></div>
+                <div class="ach-item"><img src="../images/achievements/18.svg" alt="Award 18"></div>
+                <div class="ach-item"><img src="../images/achievements/19.svg" alt="Award 19"></div>
+                <div class="ach-item"><img src="../images/achievements/20.svg" alt="Award 20"></div>
+                <div class="ach-item"><img src="../images/achievements/21.svg" alt="Award 21"></div>
+                <div class="ach-item"><img src="../images/achievements/24.svg" alt="Award 24"></div>
+            </div>
         </div>
+        <button type="button" class="scroll-arrow scroll-arrow-right" aria-label="Scroll awards right">
+            <i class="fas fa-chevron-right"></i>
+        </button>
     </div>
 </section>
 <!-- /Achievements Section -->
 
 
 <!-- ══════════════════════════════════════════════════
-     SECTION 2A — Patient Stories
+     SECTION 2 — Patient Stories
      ══════════════════════════════════════════════════ -->
 <section class="testimonial-section-ten section" id="stories-section">
     <div class="container">
@@ -671,41 +681,45 @@
         </div>
     </div>
 
-    <!-- Row 2 (scrolling right) placed above the cards -->
-    <div class="achievements-track-wrapper mb-5">
-        <div class="achievements-track track-right" aria-label="Achievement awards row 2">
-            <!-- 10 images × 2 clones for seamless loop of patient stories -->
-            <div class="ach-item"><img src="../images/testimonials/1.svg" alt="Patient Story 1"></div>
-            <div class="ach-item"><img src="../images/testimonials/2.svg" alt="Patient Story 2"></div>
-            <div class="ach-item"><img src="../images/testimonials/3.svg" alt="Patient Story 3"></div>
-            <div class="ach-item"><img src="../images/testimonials/4.svg" alt="Patient Story 4"></div>
-            <div class="ach-item"><img src="../images/testimonials/5.svg" alt="Patient Story 5"></div>
-            <div class="ach-item"><img src="../images/testimonials/6.svg" alt="Patient Story 6"></div>
-            <div class="ach-item"><img src="../images/testimonials/7.svg" alt="Patient Story 7"></div>
-            <div class="ach-item"><img src="../images/testimonials/8.svg" alt="Patient Story 8"></div>
-            <div class="ach-item"><img src="../images/testimonials/9.svg" alt="Patient Story 9"></div>
-            <div class="ach-item"><img src="../images/testimonials/10.svg" alt="Patient Story 10"></div>
-            <!-- clone set -->
-            <div class="ach-item" aria-hidden="true"><img src="../images/testimonials/1.svg" alt=""></div>
-            <div class="ach-item" aria-hidden="true"><img src="../images/testimonials/2.svg" alt=""></div>
-            <div class="ach-item" aria-hidden="true"><img src="../images/testimonials/3.svg" alt=""></div>
-            <div class="ach-item" aria-hidden="true"><img src="../images/testimonials/4.svg" alt=""></div>
-            <div class="ach-item" aria-hidden="true"><img src="../images/testimonials/5.svg" alt=""></div>
-            <div class="ach-item" aria-hidden="true"><img src="../images/testimonials/6.svg" alt=""></div>
-            <div class="ach-item" aria-hidden="true"><img src="../images/testimonials/7.svg" alt=""></div>
-            <div class="ach-item" aria-hidden="true"><img src="../images/testimonials/8.svg" alt=""></div>
-            <div class="ach-item" aria-hidden="true"><img src="../images/testimonials/9.svg" alt=""></div>
-            <div class="ach-item" aria-hidden="true"><img src="../images/testimonials/10.svg" alt=""></div>
+    <!-- Row 2 — manual scroll -->
+    <div class="scroll-track-controls mb-5">
+        <button type="button" class="scroll-arrow scroll-arrow-left" aria-label="Scroll patient stories left">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="achievements-track-wrapper">
+            <div class="achievements-track" aria-label="Patient stories">
+                <div class="ach-item"><img src="../images/testimonials/1.svg" alt="Patient Story 1"></div>
+                <div class="ach-item"><img src="../images/testimonials/2.svg" alt="Patient Story 2"></div>
+                <div class="ach-item"><img src="../images/testimonials/3.svg" alt="Patient Story 3"></div>
+                <div class="ach-item"><img src="../images/testimonials/4.svg" alt="Patient Story 4"></div>
+                <div class="ach-item"><img src="../images/testimonials/5.svg" alt="Patient Story 5"></div>
+                <div class="ach-item"><img src="../images/testimonials/6.svg" alt="Patient Story 6"></div>
+                <div class="ach-item"><img src="../images/testimonials/7.svg" alt="Patient Story 7"></div>
+                <div class="ach-item"><img src="../images/testimonials/8.svg" alt="Patient Story 8"></div>
+                <div class="ach-item"><img src="../images/testimonials/9.svg" alt="Patient Story 9"></div>
+                <div class="ach-item"><img src="../images/testimonials/10.svg" alt="Patient Story 10"></div>
+            </div>
         </div>
+        <button type="button" class="scroll-arrow scroll-arrow-right" aria-label="Scroll patient stories right">
+            <i class="fas fa-chevron-right"></i>
+        </button>
     </div>
     <img src="../images/testimonial-bg-03.png" alt="bg" class="testimonial-bg-01">
     <img src="../images/testimonial-bg-04.png" alt="bg" class="testimonial-bg-02">
 </section>
 <!-- /Patient Stories Section -->
 
+        <!-- ══════════════════════════════════════════════════
+     Testimonials Component
+     The Awards & Recognitions and Patient Stories image
+     rows that used to open this file now live in their
+     own shared component: components/scrolling-images/
+     ══════════════════════════════════════════════════ -->
+
+
 
 <!-- ══════════════════════════════════════════════════
-     SECTION 2B — Patient Reviews
+     SECTION 1 — Patient Reviews
      ══════════════════════════════════════════════════ -->
 <section class="testimonial-section-ten section" id="reviews-section" style="background-color: #FFF7F6;">
     <div class="container">
@@ -816,7 +830,7 @@
 
 
 <!-- ══════════════════════════════════════════════════
-     SECTION 3 — Google Reviews Badge & Map
+     SECTION 2 — Google Reviews Badge & Map
      ══════════════════════════════════════════════════ -->
 <section class="google-reviews-section section-sm">
     <div class="container">
@@ -878,7 +892,7 @@
 
 
 <!-- ══════════════════════════════════════════════════
-     SECTION 4 — FAQ
+     SECTION 3 — FAQ
      ══════════════════════════════════════════════════ -->
 <section class="faq-section section" id="faq">
     <div class="container">
@@ -1146,6 +1160,7 @@
     <!-- Project Action & UI Handlers -->
     <script src="../actions/navigation.js"></script>
     <script src="../actions/booking.js"></script>
+    <script src="../actions/scroll-track.js"></script>
     <script src="../js/back-to-top.js"></script>
 
     <!-- Application Component Loader & Orchestrator -->
