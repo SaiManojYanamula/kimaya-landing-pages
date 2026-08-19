@@ -465,16 +465,14 @@ function compileStaticPages() {
             fs.mkdirSync(outputDir, { recursive: true });
         }
 
-        // Copy entire components folder into each treatment subfolder
-        const outputComponentsDir = path.join(outputDir, 'components');
-        fs.cpSync(path.join(BASE_DIR, 'components'), outputComponentsDir, { recursive: true });
-
-        // --- PREFIX PATHS WITH "../" EXCEPT COMPONENTS ---
-        // Match relative paths for css, styles, images, js, vendor, actions, index.html, booking.html
+        // --- PREFIX PATHS WITH "../" ---
+        // Match relative paths for css, styles, components, images, js, vendor, actions, index.html, booking.html.
+        // Component CSS is referenced from the single shared root components/
+        // folder rather than a per-page copy — there is only one source of
+        // truth for each component, used by every generated page.
         html = html.replaceAll('href="css/', 'href="../css/');
         html = html.replaceAll('href="styles/', 'href="../styles/');
-        // Components stay local to the subfolder!
-        html = html.replaceAll('href="components/', 'href="components/');
+        html = html.replaceAll('href="components/', 'href="../components/');
         html = html.replaceAll('href="index.html', 'href="../index.html');
         html = html.replaceAll('href="booking.html', 'href="../booking.html');
 
@@ -504,7 +502,7 @@ function compileStaticPages() {
         // Write the finalized HTML to directory folder/index.html
         const outputPath = path.join(outputDir, 'index.html');
         fs.writeFileSync(outputPath, html, 'utf8');
-        console.log(`Generated standalone static file and copied components into: ${outputPath}`);
+        console.log(`Generated standalone static file: ${outputPath}`);
     });
 
     console.log('Static pages generated successfully!');
