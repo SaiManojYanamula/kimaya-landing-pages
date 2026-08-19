@@ -62,6 +62,10 @@
 /* Side arrow buttons */
 .scroll-arrow {
     flex-shrink: 0;
+    /* Sit above any decorative section background that bleeds across a
+       section edge, so those can never swallow the tap. */
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -163,6 +167,17 @@
 /* ─────────────────────────────────────────
    4. PATIENT STORIES SECTION SPACING
    ───────────────────────────────────────── */
+/* These two decorative images are positioned absolute with z-index:-1 and
+   bottom:-20%, so they bleed up out of their own section. The Awards
+   section above establishes no stacking context, so on narrow screens
+   .testimonial-bg-02 was landing on top of the Awards row's arrow buttons
+   and swallowing every tap — invisible, but still the hit-test winner.
+   They are purely decorative (alt="bg"), so they should never be a target. */
+.testimonial-bg-01,
+.testimonial-bg-02 {
+    pointer-events: none;
+}
+
 /* Spacing optimization for Patient Stories section containing only the scrolling track */
 #stories-section.testimonial-section-ten {
     padding-bottom: 10px !important;
