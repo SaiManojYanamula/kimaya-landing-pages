@@ -88,6 +88,13 @@ html, body, .main-wrapper {
 
 /* Desktop Viewport Layout: Right-aligned, vertically centered */
 @media (min-width: 992px) {
+    /* Disabled for now — desktop only. Remove this rule to re-enable.
+       Mobile (bottom sticky bar, see the max-width: 991.98px block below)
+       is untouched. */
+    .sticky-cta-widget {
+        display: none !important;
+    }
+
     .sticky-cta-widget {
         right: 0;
         top: 50%;
