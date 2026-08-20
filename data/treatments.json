@@ -87,6 +87,11 @@
           "title": "Follow-Up Care",
           "description": "Guidance focused on recovery and reproductive health."
         }
+      ],
+      "images": [
+        "images/services/mtp/1.jpg",
+        "images/services/mtp/2.jpg",
+        "images/services/mtp/3.jpg"
       ]
     },
     "whyChooseUs": {
@@ -239,6 +244,11 @@
           "title": "IUI (Intrauterine Insemination)",
           "description": "A fertility procedure in which prepared sperm is placed into the uterus around the time of ovulation."
         }
+      ],
+      "images": [
+        "images/services/fertility/1.jpg",
+        "images/services/fertility/2.jpg",
+        "images/services/fertility/3.jpg"
       ]
     },
     "whyChooseUs": {
@@ -408,6 +418,11 @@
           "title": "Surgical Evaluation",
           "description": "Understand whether myomectomy or another treatment may be suitable."
         }
+      ],
+      "images": [
+        "images/services/uterus-fibroids/1.jpg",
+        "images/services/uterus-fibroids/2.jpg",
+        "images/services/uterus-fibroids/3.jpg"
       ]
     },
     "whyChooseUs": {
@@ -565,6 +580,11 @@
           "title": "Post-Surgical Care",
           "description": "Guidance through recovery and follow-up after treatment."
         }
+      ],
+      "images": [
+        "images/services/hysterectomy/1.jpg",
+        "images/services/hysterectomy/2.jpg",
+        "images/services/hysterectomy/3.jpg"
       ]
     },
     "whyChooseUs": {
@@ -734,6 +754,11 @@
           "title": "Post-Surgical Care",
           "description": "Recovery guidance and continued gynecological follow-up."
         }
+      ],
+      "images": [
+        "images/services/myomectomy/1.jpg",
+        "images/services/myomectomy/2.jpg",
+        "images/services/myomectomy/3.jpg"
       ]
     },
     "whyChooseUs": {
@@ -898,6 +923,11 @@
           "title": "Fibroid & Surgical Gynecology",
           "description": "Evaluation and treatment planning for fibroids and other gynecological conditions."
         }
+      ],
+      "images": [
+        "images/services/samhitha-campaign/1.jpg",
+        "images/services/samhitha-campaign/2.jpg",
+        "images/services/samhitha-campaign/3.jpg"
       ]
     },
     "whyChooseUs": {
@@ -1055,6 +1085,11 @@
           "title": "Pregnancy & Reproductive Health",
           "description": "Support for pregnancy planning and reproductive health concerns."
         }
+      ],
+      "images": [
+        "images/services/generic-gynecology/1.jpg",
+        "images/services/generic-gynecology/2.jpg",
+        "images/services/generic-gynecology/3.jpg"
       ]
     },
     "whyChooseUs": {
