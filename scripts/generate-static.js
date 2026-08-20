@@ -294,12 +294,18 @@ function compileStaticPages() {
             
             // Rebuild services grid
             const icons = ['images/service-12.svg', 'images/service-13.svg', 'images/service-14.svg'];
-            const images = ['images/service-10.jpg', 'images/service-11.jpg', 'images/service-12.jpg'];
+            // Per-campaign card photos come from services.images in treatments.json.
+            // A campaign without its own set falls back to the shared stock photos,
+            // so a partially-supplied set never breaks the other pages.
+            const defaultImages = ['images/service-10.jpg', 'images/service-11.jpg', 'images/service-12.jpg'];
+            const images = (item.services.images && item.services.images.length)
+                ? item.services.images
+                : defaultImages;
             const cardsHtml = item.services.cards.map((card, idx) => `
             <div class="col-xl-4 col-md-6 d-flex">							
                 <div class="services-item-ten flex-fill wow fadeInUp" data-wow-duration="${1 + idx * 0.5}s">
                     <div class="service-img">
-                        <img src="${images[idx % 3]}" alt="${card.title}" class="img-fluid">
+                        <img src="${images[idx % images.length]}" alt="${card.title}" class="img-fluid">
                         <div class="service-icon">
                             <img src="${icons[idx % 3]}" alt="icon" class="img-fluid">
                         </div>

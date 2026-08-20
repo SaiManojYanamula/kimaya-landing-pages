@@ -1,2 +1,23 @@
 /* Services Component Styles */
 /* Base styles provided by css/style.min.css (.services-section-ten, etc.) */
+
+/* ─────────────────────────────────────────
+   SERVICE CARD ICON BADGE
+   Vendor default is an 80x80 circle inset 24px from the image corner.
+   Halved to 40x40 and pulled in to 12px so it sits tighter into the
+   top-left corner and takes less of the photo.
+   ───────────────────────────────────────── */
+.services-item-ten .service-img .service-icon {
+    width: 40px;
+    height: 40px;
+    top: 12px;
+    left: 12px;
+}
+
+/* The icon SVGs carry a fixed 48x48 intrinsic size and nothing in the
+   vendor CSS constrains them, so they must be scaled explicitly or they
+   overflow the smaller circle. */
+.services-item-ten .service-img .service-icon img {
+    width: 24px;
+    height: 24px;
+}
