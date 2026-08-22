@@ -11,13 +11,29 @@
         useModal: false // Set to true when booking modal feature is added in the future
     };
 
+    // Detect if mobile/tablet viewport or touch device
+    function isMobileDevice() {
+        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || $(window).width() <= 991;
+    }
+
     function initBookingActions() {
+        // Call CTA (header phone button). On mobile the button collapses to a
+        // bare phone icon, so it must open the dialer rather than WhatsApp.
+        // Desktop has no dialer, so it keeps the WhatsApp destination.
+        $(document).off('click', '[data-action="call"]').on('click', '[data-action="call"]', function(e) {
+            if (isMobileDevice()) {
+                // Let the browser follow the anchor's own tel: href.
+                return;
+            }
+            e.preventDefault();
+            window.open(BookingConfig.defaultDestination, '_blank');
+        });
+
         $(document).off('click', '[data-action="booking"]').on('click', '[data-action="booking"]', function(e) {
             e.preventDefault();
-            
-            // Detect if mobile/tablet viewport or touch device
-            var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || $(window).width() <= 991;
-            
+
+            var isMobile = isMobileDevice();
+
             if (BookingConfig.useModal && $(BookingConfig.modalId).length > 0) {
                 $(BookingConfig.modalId).modal('show');
             } else {
