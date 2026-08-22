@@ -128,6 +128,13 @@ html, body, .main-wrapper {
 
 /* Mobile & Tablet Viewport Layout: Sticky Bottom Bar */
 @media (max-width: 991.98px) {
+    /* Disabled for now — mobile/tablet. Remove this rule to re-enable.
+       Desktop is disabled separately in the min-width: 992px block above,
+       so the widget is currently hidden at every breakpoint. */
+    .sticky-cta-widget {
+        display: none !important;
+    }
+
     .sticky-cta-widget {
         left: 0;
         right: 0;
@@ -158,11 +165,16 @@ html, body, .main-wrapper {
         font-weight: 600;
     }
 
-    /* Shift scroll-to-top button up on mobile so it doesn't collide with the sticky bar */
+    /* Shift scroll-to-top button up on mobile so it doesn't collide with the
+       sticky bar. Commented out along with the bar itself — with no bar there
+       is nothing to clear, and the 84px offset left the button floating.
+       Re-enable this together with the .sticky-cta-widget rule above. */
+    /*
     .progress-wrap {
         bottom: 84px !important;
         right: 20px !important;
     }
+    */
 
     /* Extra padding at bottom of wrapper so footer content remains viewable */
     .main-wrapper {
