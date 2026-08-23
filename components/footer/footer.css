@@ -240,6 +240,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    /* Anchor for the right-pinned attribution label below */
+    position: relative;
 }
 
 .kf-copyright {
@@ -247,6 +249,19 @@
     color: #ebd6e6;
     margin: 0;
     text-align: center;
+}
+
+/* Attribution label — pinned to the bottom-right corner of the footer.
+   Absolute so the copyright stays optically centred in the bar rather
+   than being pushed off-centre by this label's width. */
+.kf-madeby {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    color: rgba(235, 214, 230, 0.6);
+    white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -338,6 +353,19 @@
 
     .kf-copyright {
         font-size: 0.8rem;
+    }
+
+    /* Too narrow to sit beside the copyright without overlapping it —
+       stack underneath instead of staying pinned to the corner. */
+    .kf-bottom__inner {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .kf-madeby {
+        position: static;
+        transform: none;
+        font-size: 0.7rem;
     }
 
     /* Reset Our Services to left alignment on mobile stack */
