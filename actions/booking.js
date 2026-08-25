@@ -15,7 +15,7 @@
 
     const BookingConfig = {
         // Desktop-only fallback: tel: links generally do nothing on a desktop.
-        desktopFallback: 'https://wa.me/919550001640?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20more%20details%20and%20book%20a%20consultation.'
+        desktopFallback: 'https://wa.me/919550001642?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20more%20details%20and%20book%20a%20consultation.'
     };
 
     // Mobile/tablet viewport or touch device

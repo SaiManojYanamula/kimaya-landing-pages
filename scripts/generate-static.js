@@ -131,8 +131,8 @@ function compileStaticPages() {
             );
             // Replace Hero CTA button text
             html = html.replace(
-                /<a href="tel:\+919550001640" class="btn btn-secondary" data-action="call"><i class="isax isax-calendar-edit me-2"><\/i>Book Consultation<\/a>/gi,
-                `<a href="tel:+919550001640" class="btn btn-secondary" data-action="call"><i class="isax isax-calendar-edit me-2"></i>${item.hero.ctaText}</a>`
+                /<a href="tel:\+919550001642" class="btn btn-secondary" data-action="call"><i class="isax isax-calendar-edit me-2"><\/i>Book Consultation<\/a>/gi,
+                `<a href="tel:+919550001642" class="btn btn-secondary" data-action="call"><i class="isax isax-calendar-edit me-2"></i>${item.hero.ctaText}</a>`
             );
             // Replace Hero main images (Circle & Desktop Banner)
             html = html.replaceAll('images/banner-04.png', item.hero.image);
@@ -230,7 +230,7 @@ function compileStaticPages() {
                     <div class="team-content">
                         <h3 class="custom-title">${doc.name}</h3>
                         <p>${doc.designation}</p>
-                        <a href="tel:+919550001640" class="btn btn-secondary btn-sm doctor-book-btn" data-action="call">
+                        <a href="tel:+919550001642" class="btn btn-secondary btn-sm doctor-book-btn" data-action="call">
                             <i class="isax isax-calendar-edit me-2"></i>Book your consultation
                         </a>
                     </div>
