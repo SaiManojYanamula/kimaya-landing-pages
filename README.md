@@ -20,6 +20,16 @@ npm start
 
 Serves the site at [http://localhost:3000](http://localhost:3000).
 
+## Generating and deploying
+
+```bash
+npm run generate   # rebuild campaign pages from index.html + components/ + data/treatments.json
+npm run build      # verify pages and build dist/ (the only folder Vercel serves)
+npm run preview    # build and serve dist/ at http://127.0.0.1:4000
+```
+
+See [MIGRATION.md](MIGRATION.md) for the Vercel setup, the integration policy and how to add landing pages.
+
 ## Project Structure
 
 ```

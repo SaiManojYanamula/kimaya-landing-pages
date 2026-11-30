@@ -1,6 +1,18 @@
 const fs = require('fs');
 const path = require('path');
 
+// LEGACY ONE-OFF SCRIPT — DO NOT RUN.
+// This was used once to seed data/treatments.json from the content PDFs.
+// Its embedded snapshot is now stale: it lacks every campaign's
+// aboutDetailed.image and services.images, so running it would silently revert
+// the live campaign imagery. data/treatments.json is the source of truth —
+// edit it directly, then run `npm run generate`. (Migration safeguard, see MIGRATION.md.)
+if (!process.argv.includes('--overwrite-with-stale-legacy-snapshot')) {
+    console.error('Refusing to run: scripts/update-treatments-data.js is a stale legacy seed script.\n' +
+        'Edit data/treatments.json directly and run `npm run generate`. See MIGRATION.md.');
+    process.exit(1);
+}
+
 const treatments = {
   "mtp": {
     "title": "Private & Compassionate MTP Care | Kimaya Gynec & Fertility Center",

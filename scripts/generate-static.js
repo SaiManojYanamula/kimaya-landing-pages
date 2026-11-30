@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { assertNoViolations } = require('./lib/integration-policy');
 
 // Configuration
 const BASE_DIR = path.resolve(__dirname, '..');
@@ -19,8 +20,17 @@ const components = [
     { name: 'footer', path: 'components/footer/footer.html' }
 ];
 
-function compileStaticPages() {
-    console.log('Compiling static campaign landing pages...');
+/**
+ * Builds every campaign page in memory.
+ * @param {{ write?: boolean, log?: boolean }} options
+ *   write: write <key>/index.html files (default true). The build uses
+ *          write:false to verify the committed pages are in sync.
+ * @returns {Object<string,string>} map of output path (e.g. "mtp/index.html") to HTML
+ */
+function compileStaticPages({ write = true, log = true } = {}) {
+    const say = log ? (...a) => console.log(...a) : () => {};
+    const outputs = {};
+    say('Compiling static campaign landing pages...');
 
     // 1. Read JSON Data
     const treatmentsData = JSON.parse(fs.readFileSync(TREATMENTS_FILE, 'utf8'));
@@ -36,7 +46,7 @@ function compileStaticPages() {
             const placeholder = `<div data-component="${comp.name}"></div>`;
             baseHtml = baseHtml.replace(placeholder, compHtml);
         } else {
-            console.warn(`Component template file not found: ${comp.path}`);
+            throw new Error(`Component template file not found: ${comp.path}`);
         }
     });
 
@@ -107,7 +117,7 @@ function compileStaticPages() {
         const item = treatmentsData[key];
         let html = baseHtml;
 
-        console.log(`Generating page for: ${key}`);
+        say(`Generating page for: ${key}`);
 
         // Mark generated campaign pages so component CSS can target them
         // without affecting the homepage, which shares the same components.
@@ -468,9 +478,6 @@ function compileStaticPages() {
         }
 
         const outputDir = path.join(BASE_DIR, key);
-        if (!fs.existsSync(outputDir)) {
-            fs.mkdirSync(outputDir, { recursive: true });
-        }
 
         // --- PREFIX PATHS WITH "../" ---
         // Match relative paths for css, styles, components, images, js, vendor, actions, index.html, booking.html.
@@ -506,13 +513,32 @@ function compileStaticPages() {
         html = html.replaceAll('src="js/', 'src="../js/');
         html = html.replaceAll('src="actions/', 'src="../actions/');
 
-        // Write the finalized HTML to directory folder/index.html
-        const outputPath = path.join(outputDir, 'index.html');
-        fs.writeFileSync(outputPath, html, 'utf8');
-        console.log(`Generated standalone static file: ${outputPath}`);
+        outputs[`${key}/index.html`] = html;
     });
 
-    console.log('Static pages generated successfully!');
+    // Refuse to emit pages carrying revoked previous-vendor or unapproved
+    // tracking/submission integrations (see scripts/lib/integration-policy.js).
+    assertNoViolations(Object.entries(outputs).map(([label, text]) => ({ label, text })));
+
+    if (write) {
+        Object.entries(outputs).forEach(([rel, html]) => {
+            const outputPath = path.join(BASE_DIR, rel);
+            fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+            fs.writeFileSync(outputPath, html, 'utf8');
+            say(`Generated standalone static file: ${outputPath}`);
+        });
+        say('Static pages generated successfully!');
+    }
+    return outputs;
 }
 
-compileStaticPages();
+module.exports = { compileStaticPages, BASE_DIR };
+
+if (require.main === module) {
+    try {
+        compileStaticPages();
+    } catch (err) {
+        console.error(err.message);
+        process.exit(1);
+    }
+}
