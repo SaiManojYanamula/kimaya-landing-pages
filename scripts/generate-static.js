@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { assertNoViolations } = require('./lib/integration-policy');
+const { applyHeadTags } = require('./lib/seo');
 
 // Configuration
 const BASE_DIR = path.resolve(__dirname, '..');
@@ -126,6 +127,9 @@ function compileStaticPages({ write = true, log = true } = {}) {
         // Update Title & Meta Description
         html = html.replace(/<title>.*?<\/title>/i, `<title>${item.title}</title>`);
         html = html.replace(/<meta name="description" content=".*?">/i, `<meta name="description" content="${item.metaDescription}">`);
+
+        // Canonical, og:url and og:image (absolute production URLs; see scripts/lib/seo.js)
+        html = applyHeadTags(html, key);
 
         // --- SECTION 1: HERO ---
         if (item.hero) {

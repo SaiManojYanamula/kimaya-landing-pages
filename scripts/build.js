@@ -7,7 +7,10 @@
  *  2. Copies an explicit allowlist of public files into dist/.
  *  3. Copies only the images actually referenced by the deployed pages/CSS/JS.
  *  4. Enforces the integration policy on every deployed text file.
- *  5. Asserts that no internal/source file reached dist/.
+ *  5. Writes sitemap.xml and the host-specific robots files, and validates
+ *     canonical / og:url / og:image tags, the sitemap and the vercel.json
+ *     indexing rules (see scripts/lib/seo.js and MIGRATION.md → "Indexing").
+ *  6. Asserts that no internal/source file reached dist/.
  *
  * Uses Node built-ins only — no dependencies need to be installed to build.
  */
@@ -15,6 +18,7 @@ const fs = require('fs');
 const path = require('path');
 const { compileStaticPages, BASE_DIR } = require('./generate-static');
 const { assertNoViolations } = require('./lib/integration-policy');
+const seo = require('./lib/seo');
 
 const DIST = path.join(BASE_DIR, 'dist');
 const TREATMENTS = Object.keys(JSON.parse(fs.readFileSync(path.join(BASE_DIR, 'data/treatments.json'), 'utf8')));
@@ -37,6 +41,15 @@ const TEXT_EXT = ['.html', '.css', '.js'];
 const FORBIDDEN = [/^\.git/, /^\.env/, /^\.vercel/, /^node_modules/, /^content-pdfs/, /^scratch/,
     /^scripts/, /^data/, /^package(-lock)?\.json$/, /\.md$/i, /\.pdf$/i, /\.txt$/i, /\.zip$/i,
     /^integrations\.config\.json$/, /^vercel\.json$/];
+
+// Written by this script; exempt from FORBIDDEN (which blocks *.txt).
+// /robots.txt itself is NOT a file: vercel.json rewrites it by host to one of
+// these, so a host that is not production can never be served the production file.
+const GENERATED = {
+    'sitemap.xml': seo.sitemapXml(),
+    'robots-production.txt': seo.ROBOTS_PRODUCTION,
+    'robots-preview.txt': seo.ROBOTS_PREVIEW
+};
 
 const norm = s => s.replace(/\r\n/g, '\n');
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
@@ -84,19 +97,89 @@ function build() {
     // 4. Integration policy on everything deployed.
     assertNoViolations(textFiles.map(f => ({ label: rel(f).replace(/^dist\//, ''), text: fs.readFileSync(f, 'utf8') })));
 
-    // 5. Nothing internal leaked.
+    // 5. SEO files and checks.
+    Object.entries(GENERATED).forEach(([name, text]) => fs.writeFileSync(path.join(DIST, name), text, 'utf8'));
+    validateSeo();
+
+    // 6. Nothing internal leaked.
     const deployed = walk(DIST).map(f => path.relative(DIST, f).split(path.sep).join('/'));
-    const leaked = deployed.filter(p => FORBIDDEN.some(rx => rx.test(p)));
+    const leaked = deployed.filter(p => !(p in GENERATED) && FORBIDDEN.some(rx => rx.test(p)));
     if (leaked.length) throw new Error(`Internal files reached dist/: ${leaked.join(', ')}`);
 
     const bytes = deployed.reduce((n, p) => n + fs.statSync(path.join(DIST, p)).size, 0);
     console.log(`dist/ built: ${deployed.length} files, ${(bytes / 1048576).toFixed(1)} MB`);
     console.log(`  pages: ${ALLOW_FILES.length}, images: ${refs.size - missing.size}`);
+    console.log(`  seo: ${seo.PAGES.length} canonical URLs in sitemap.xml; indexable only on ${seo.PRODUCTION_HOST}`);
     if (missing.size) {
         console.log(`  note: ${missing.size} image reference(s) in vendor/template CSS point to files that do not exist ` +
             '(pre-existing, also 404 in production):');
         [...missing].sort().forEach(m => console.log('    - ' + m));
     }
+}
+
+function validateSeo() {
+    const errors = [];
+    const fail = m => errors.push(m);
+
+    // Every deployed page has exactly one correct canonical / og:url / og:image.
+    const pageFiles = new Set(ALLOW_FILES);
+    seo.PAGES.forEach(p => { if (!pageFiles.has(p.file)) fail(`seo.js lists ${p.file}, which is not deployed`); });
+    ALLOW_FILES.forEach(file => {
+        const p = seo.PAGES.find(x => x.file === file);
+        if (!p) return fail(`${file} has no entry in scripts/lib/seo.js`);
+        const t = seo.readHeadTags(fs.readFileSync(path.join(DIST, file), 'utf8'));
+        const one = (name, list, want) => {
+            if (list.length !== 1 || list[0] !== want) fail(`${file}: ${name} is ${JSON.stringify(list)}, expected "${want}"`);
+        };
+        one('canonical', t.canonical, p.canonical);
+        one('og:url', t.ogUrl, p.canonical);
+        one('og:image', t.ogImage, p.ogImageUrl);
+        if (!fs.existsSync(path.join(DIST, p.ogImage))) fail(`${file}: og:image ${p.ogImage} is not in dist/`);
+        if (t.robotsMeta.length) fail(`${file}: has a <meta name="robots"> tag; indexing is controlled in vercel.json`);
+    });
+    const canon = seo.PAGES.map(p => p.canonical);
+    if (new Set(canon).size !== canon.length) fail('canonical URLs are not unique');
+
+    // Sitemap: exactly the canonical production URLs.
+    const locs = [...GENERATED['sitemap.xml'].matchAll(/<loc>([^<]*)<\/loc>/g)].map(m => m[1]);
+    if (locs.join() !== canon.join()) fail('sitemap.xml does not list exactly the canonical URLs');
+    locs.forEach(u => { if (!u.startsWith(seo.ORIGIN + '/') || /vercel\.app/i.test(u)) fail(`sitemap.xml: non-production URL ${u}`); });
+
+    // vercel.json: exactly two MUTUALLY EXCLUSIVE header rules on "/(.*)", so no
+    // request ever depends on how Vercel combines overlapping rules:
+    //   has:     host = production -> security headers, no X-Robots-Tag
+    //   missing: host = production -> the same security headers + noindex (fail closed)
+    // and /robots.txt rewritten by host.
+    const cfg = JSON.parse(fs.readFileSync(path.join(BASE_DIR, 'vercel.json'), 'utf8'));
+    const hostCond = list => (list || []).length === 1 && list[0].type === 'host' && list[0].value === seo.PRODUCTION_HOST && !list[0].key;
+    const rules = cfg.headers || [];
+    const prodRule = rules.find(r => hostCond(r.has) && !r.missing);
+    const otherRule = rules.find(r => hostCond(r.missing) && !r.has);
+    const keys = r => (r.headers || []).filter(h => !/^x-robots-tag$/i.test(h.key)).map(h => `${h.key}: ${h.value}`).sort().join('\n');
+    const robotsOf = r => (r.headers || []).filter(h => /^x-robots-tag$/i.test(h.key));
+    if (rules.length !== 2 || !prodRule || !otherRule || prodRule.source !== '/(.*)' || otherRule.source !== '/(.*)' ||
+        robotsOf(prodRule).length !== 0 || robotsOf(otherRule).length !== 1 || !/noindex/.test(robotsOf(otherRule)[0].value) ||
+        keys(prodRule) !== keys(otherRule) || !/X-Content-Type-Options: nosniff/.test(keys(prodRule))) {
+        fail('vercel.json headers must be exactly two rules on "/(.*)": one with has host ' +
+            `"${seo.PRODUCTION_HOST}" (security headers only) and one with missing host "${seo.PRODUCTION_HOST}" ` +
+            '(the same security headers plus X-Robots-Tag noindex)');
+    }
+    const rw = (cfg.rewrites || []).filter(r => r.source === '/robots.txt');
+    const prodRw = rw.find(r => r.destination === '/robots-production.txt');
+    const prevRw = rw.find(r => r.destination === '/robots-preview.txt');
+    const prodOnly = prodRw && !prodRw.missing && (prodRw.has || []).length === 1 &&
+        prodRw.has[0].type === 'host' && prodRw.has[0].value === seo.PRODUCTION_HOST;
+    if (rw.length !== 2 || !prodOnly || !prevRw || prevRw.has || prevRw.missing || rw[0] !== prodRw) {
+        fail('vercel.json must rewrite /robots.txt to /robots-production.txt only when host is ' +
+            `${seo.PRODUCTION_HOST}, and otherwise to /robots-preview.txt (production rule first)`);
+    }
+    if (!GENERATED['robots-production.txt'].includes(`Sitemap: ${seo.ORIGIN}/sitemap.xml`)) fail('robots-production.txt must reference the sitemap');
+    if (/sitemap|disallow/i.test(GENERATED['robots-preview.txt'].replace(/^#.*$/gm, ''))) {
+        fail('robots-preview.txt must not list the sitemap or Disallow (crawlers must be able to see the noindex header)');
+    }
+    if (fs.existsSync(path.join(DIST, 'robots.txt'))) fail('dist/robots.txt must not exist (it would bypass the host rewrite)');
+
+    if (errors.length) throw new Error('SEO validation failed:\n  - ' + errors.join('\n  - '));
 }
 
 try {
