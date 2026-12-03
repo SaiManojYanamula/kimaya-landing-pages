@@ -40,7 +40,7 @@ const TEXT_EXT = ['.html', '.css', '.js'];
 // Must never appear in dist/.
 const FORBIDDEN = [/^\.git/, /^\.env/, /^\.vercel/, /^node_modules/, /^content-pdfs/, /^scratch/,
     /^scripts/, /^data/, /^package(-lock)?\.json$/, /\.md$/i, /\.pdf$/i, /\.txt$/i, /\.zip$/i,
-    /^integrations\.config\.json$/, /^vercel\.json$/];
+    /^integrations\.config\.json$/, /^vercel\.json$/, /^api(\/|$)/, /^apps-script(\/|$)/];
 
 // Written by this script; exempt from FORBIDDEN (which blocks *.txt).
 // /robots.txt itself is NOT a file: vercel.json rewrites it by host to one of
@@ -178,6 +178,19 @@ function validateSeo() {
         fail('robots-preview.txt must not list the sitemap or Disallow (crawlers must be able to see the noindex header)');
     }
     if (fs.existsSync(path.join(DIST, 'robots.txt'))) fail('dist/robots.txt must not exist (it would bypass the host rewrite)');
+
+    // Consultation form: present on every page; the API and Apps Script
+    // accept exactly the 8 canonical routes.
+    const routes = seo.PAGES.map(p => '/' + (p.key ? p.key + '/' : ''));
+    ALLOW_FILES.filter(f => f !== 'index.html').forEach(file => {
+        if (!fs.readFileSync(path.join(DIST, file), 'utf8').includes('class="kimaya-consult-form"')) fail(`${file}: consultation form missing`);
+    });
+    if (!fs.readFileSync(path.join(DIST, 'components/hero/hero.html'), 'utf8').includes('class="kimaya-consult-form"')) fail('components/hero/hero.html: consultation form missing');
+    const listIn = (rel, rx) => { const m = fs.readFileSync(path.join(BASE_DIR, rel), 'utf8').match(rx); return m ? [...m[1].matchAll(/'([^']*)'/g)].map(x => x[1]) : null; };
+    const apiPages = listIn('api/enquiries.js', /const ALLOWED_PAGES = \[([^\]]*)\]/);
+    const gasPages = listIn('apps-script/Code.gs', /ALLOWED_PAGES: \[([^\]]*)\]/);
+    if (JSON.stringify(apiPages) !== JSON.stringify(routes)) fail('api/enquiries.js ALLOWED_PAGES must equal the 8 canonical routes');
+    if (JSON.stringify(gasPages) !== JSON.stringify(routes)) fail('apps-script/Code.gs ALLOWED_PAGES must equal the 8 canonical routes');
 
     if (errors.length) throw new Error('SEO validation failed:\n  - ' + errors.join('\n  - '));
 }

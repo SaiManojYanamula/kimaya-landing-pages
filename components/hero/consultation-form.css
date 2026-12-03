@@ -1,0 +1,313 @@
+/* ==========================================================================
+   Kimaya Hero — Consultation enquiry form
+   Every rule is scoped to .kimaya-consult*, with two exceptions: one
+   positioning rule on the hero's own container (>= 1400px), and one rule that
+   lifts the existing back-to-top button above the mobile callback bar only
+   while that bar is showing. Nothing else in the hero or the page is restyled.
+   Brand colours: #6E3D68 (purple, as .btn-secondary), #E7A6A1 (pink).
+   ========================================================================== */
+
+.kimaya-consult {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 440px;
+    margin: 24px auto 0;
+}
+
+.kimaya-consult-form {
+    position: relative;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(110, 61, 104, 0.14);
+    padding: 22px 20px 18px;
+    text-align: left;
+}
+
+.kimaya-consult-title {
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 600;
+    margin: 0 0 14px;
+    color: inherit;
+}
+
+.kimaya-consult-field {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.kimaya-consult-field > .isax {
+    position: absolute;
+    left: 14px;
+    top: 23px;
+    transform: translateY(-50%);
+    font-size: 17px;
+    color: #6E3D68;
+    pointer-events: none;
+}
+
+.kimaya-consult-field input {
+    display: block;
+    width: 100%;
+    height: 46px;
+    padding: 0 14px 0 42px;
+    border: 1px solid #E5D8E2;
+    border-radius: 10px;
+    background: #ffffff;
+    font: inherit;
+    font-size: 15px;
+    color: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kimaya-consult-field input:focus {
+    outline: none;
+    border-color: #6E3D68;
+    box-shadow: 0 0 0 3px rgba(110, 61, 104, 0.15);
+}
+
+.kimaya-consult-field input[aria-invalid="true"] {
+    border-color: #C0392B;
+}
+
+.kimaya-consult-error {
+    margin: 5px 2px 0;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #B3261E;
+}
+
+/* Honeypot: off-screen, not display:none (some bots skip hidden fields). */
+.kimaya-consult-hp {
+    position: absolute !important;
+    left: -10000px !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.kimaya-consult-submit.btn {
+    width: 100%;
+    margin-top: 4px;
+    justify-content: center;
+}
+
+.kimaya-consult-submit[disabled] {
+    opacity: 0.75;
+    cursor: progress;
+}
+
+.kimaya-consult-spinner {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-right: 8px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    vertical-align: -2px;
+    animation: kimaya-consult-spin 0.8s linear infinite;
+}
+
+@keyframes kimaya-consult-spin {
+    to { transform: rotate(360deg); }
+}
+
+.kimaya-consult-status {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.kimaya-consult-status.is-success {
+    background: #EEF7F1;
+    color: #1E6B3A;
+}
+
+.kimaya-consult-status.is-error {
+    background: #FCEDEC;
+    color: #B3261E;
+}
+
+.kimaya-consult-consent {
+    margin: 10px 0 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #6B7280;
+}
+
+/* Mobile and tablet (< 992px): full-width card below the hero content. */
+@media (max-width: 991px) {
+    .kimaya-consult {
+        max-width: none;
+    }
+}
+
+/* Small desktops (992–1399px): the image column is too narrow for an overlay
+   without hiding the photo, so the form sits under the hero text card as a
+   compact strip (name | phone | button). The image is not touched. */
+@media (min-width: 992px) and (max-width: 1399px) {
+    .kimaya-consult {
+        max-width: none;
+        margin-bottom: 24px;
+    }
+
+    .kimaya-consult-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        column-gap: 10px;
+        align-items: start;
+        padding: 18px 20px 14px;
+    }
+
+    .kimaya-consult-title,
+    .kimaya-consult-status,
+    .kimaya-consult-consent {
+        grid-column: 1 / -1;
+    }
+
+    .kimaya-consult-field {
+        margin-bottom: 0;
+    }
+
+    .kimaya-consult-submit.btn {
+        width: auto;
+        height: 46px;
+        margin-top: 0;
+        white-space: nowrap;
+    }
+}
+
+/* Wide desktops (>= 1400px): compact card on the right of the hero, over the
+   edge of the image column, vertically centred. */
+@media (min-width: 1400px) {
+    .banner-section-ten > .container {
+        position: relative;
+    }
+
+    .kimaya-consult {
+        position: absolute;
+        top: 50%;
+        right: 12px;
+        width: 300px;
+        margin: 0;
+        transform: translateY(-50%);
+    }
+}
+
+/* ==========================================================================
+   Sticky behaviour (actions/enquiry.js toggles these classes)
+   ========================================================================== */
+
+.kimaya-consult-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #6B7280;
+    font-size: 22px;
+    line-height: 30px;
+    cursor: pointer;
+}
+
+.kimaya-consult-close:hover,
+.kimaya-consult-close:focus-visible {
+    background: #F4EEF3;
+    color: #6E3D68;
+    outline: none;
+}
+
+.kimaya-consult-close[hidden],
+.kimaya-consult-launcher[hidden],
+.kimaya-consult-placeholder[hidden] {
+    display: none !important;
+}
+
+/* Desktop: the form card floats bottom-right after the hero is scrolled past. */
+@media (min-width: 992px) {
+    .kimaya-consult.is-floating {
+        position: fixed;
+        top: auto;
+        right: 24px;
+        bottom: 76px;
+        left: auto;
+        width: 300px;
+        max-width: calc(100vw - 48px);
+        max-height: calc(100vh - 110px);
+        margin: 0;
+        transform: none;
+        z-index: 1030;
+        animation: kimaya-consult-in 0.25s ease-out;
+    }
+
+    .kimaya-consult.is-floating .kimaya-consult-form {
+        display: block;
+        max-height: calc(100vh - 110px);
+        overflow-y: auto;
+        padding: 22px 20px 18px;
+        box-shadow: 0 16px 40px rgba(110, 61, 104, 0.22);
+    }
+
+    .kimaya-consult.is-floating .kimaya-consult-title {
+        padding-right: 28px;
+    }
+
+    .kimaya-consult.is-floating .kimaya-consult-field {
+        margin-bottom: 12px;
+    }
+
+    .kimaya-consult.is-floating .kimaya-consult-submit.btn {
+        width: 100%;
+        margin-top: 4px;
+    }
+}
+
+@keyframes kimaya-consult-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Launcher: full-width bottom bar on mobile/tablet, small pill on desktop. */
+.kimaya-consult-launcher.btn {
+    position: fixed;
+    z-index: 1030;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(110, 61, 104, 0.28);
+}
+
+@media (max-width: 991px) {
+    .kimaya-consult-launcher.btn {
+        left: 12px;
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        width: auto;
+        height: 50px;
+        font-size: 16px;
+    }
+
+    /* Keep the existing back-to-top button clear of the bar while it shows. */
+    body.kimaya-consult-bar-on .progress-wrap {
+        bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+}
+
+@media (min-width: 992px) {
+    .kimaya-consult-launcher.btn.is-pill {
+        right: 24px;
+        bottom: 76px;
+        height: 48px;
+        padding: 0 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kimaya-consult.is-floating { animation: none; }
+}

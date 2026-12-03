@@ -105,7 +105,8 @@ npm start          # serve the repo root at :3000 (development)
 - Create the project under the hospital-owned Vercel team and connect `SaiManojYanamula/kimaya-landing-pages`.
 - Turn on **Deployment Protection**: Vercel Authentication, or Password Protection for **all** deployments including production, until cut-over is approved. The standard-protection default leaves the production domain public.
 - Do **not** add `contact.kimayahospitals.com` to the new project until the production blockers are cleared. DNS still points at the previous vendor's Vercel project.
-- Set no environment variables. None are needed: indexing is controlled by the request host, not by an environment variable (§13).
+- Indexing needs no environment variables, because it is controlled by the request host (§13).
+- The consultation form's API needs `KLP_APPS_SCRIPT_URL` and `KLP_API_SECRET`, and optionally the Upstash variables (§16 and `.env.example`). These are server-only.
 
 ## 6. Previous vendor integration inventory
 
@@ -193,6 +194,7 @@ These are **excluded**, and the build fails if any of them appears in `dist/`:
 - `scripts/`, `data/treatments.json`
 - `package*.json`, `*.md`, `*.pdf`, `*.txt` (except the two generated robots files), `*.zip`
 - `vercel.json`, `integrations.config.json`
+- `api/` (deployed by Vercel as a Function, never as a static file) and `apps-script/`
 - 49 unreferenced template or stock images, including `patient20–27.jpg`
 
 > **Current production exposure (previous vendor's deployment):** `/content-pdfs/*.pdf`, `/scratch/full_pdf.txt`, `/scripts/generate-static.js` and `/data/treatments.json` all return **200 publicly today**. In the new build they return 404, which the local test confirmed.
@@ -246,7 +248,7 @@ The pages were therefore indexable. **That behaviour is preserved on the product
   - the first matching rewrite wins.
 - Vercel does not document whether a plain host `value` must match exactly. Either way it matches `contact.kimayahospitals.com`. It could only also match another domain attached to this project that contains that string, such as a subdomain of it. Do not attach such domains.
 - `/robots.txt` is not a file. `vercel.json` rewrites it to `robots-production.txt` only for the production host; every other host gets `robots-preview.txt`. If the rewrites ever stopped working, `/robots.txt` would return 404, and previews would still carry the noindex header.
-- **No environment variables are needed.** Nothing has to be switched on at cut-over. Production indexing starts automatically when `contact.kimayahospitals.com` is attached to this project and DNS points at it. Until then, every URL this project serves is noindex.
+- **Indexing needs no environment variables.** Nothing has to be switched on at cut-over. Production indexing starts automatically when `contact.kimayahospitals.com` is attached to this project and DNS points at it. Until then, every URL this project serves is noindex.
 - Previews deliberately do **not** use `Disallow: /`. A Disallow would stop crawlers from fetching the page and seeing the noindex header, and a linked preview URL could still be listed as a bare URL. Previews are also behind Deployment Protection.
 - `npm run build` fails if `vercel.json` loses these rules or exempts a different host, or if a page gains a `<meta name="robots">` tag.
 - To make production noindex later, for example for paid-only pages, add `X-Robots-Tag` for the production host. That would be a deliberate policy change needing approval.
@@ -319,3 +321,55 @@ The tests used no real calls, WhatsApp messages, form submissions or tracking hi
 - the real Vercel routing and headers (`curl -I` each route plus an unknown path);
 - that Deployment Protection is enforced;
 - a manual mobile-device check of the dialer and WhatsApp hand-off, without completing a call or message.
+
+## 16. Consultation enquiry form
+
+There is one shared implementation for all 8 pages:
+- **Markup:** in `components/hero/hero.html`. The root page loads it at runtime; the generator inlines it into the 7 campaign pages.
+- **Styles:** `components/hero/consultation-form.css`. Rules are scoped to `.kimaya-consult*`, except the hero container positioning rule (≥ 1400px) and the back-to-top offset applied while the mobile callback bar shows.
+- **Behaviour:** `actions/enquiry.js`.
+- **Backend:** one Vercel Function, `api/enquiries.js`, which calls a Google Apps Script Web App, `apps-script/Code.gs`.
+
+**Layout:**
+
+| Width | Form position |
+|---|---|
+| ≥ 1400px | compact card on the right of the hero |
+| 992–1399px | compact strip under the hero text card, so the photo is not hidden |
+| < 992px | card below the hero content |
+
+**Sticky behaviour** (`actions/enquiry.js`, once the hero has scrolled out of view):
+- **< 992px:** a fixed "Request a Call Back" bar sits at the bottom of the screen. Tapping it scrolls back to the hero form and focuses Name. While the bar shows, the existing back-to-top button moves up above it.
+- **≥ 992px:** the same form node floats bottom-right. It is moved to `<body>` while floating, because the hero section is its own stacking context, and is returned to its placeholder afterwards; typed values are kept. × minimises it to a pill, and the pill reopens it.
+- Both disappear when the user scrolls back to the hero. They never cover the header, Call/WhatsApp/menu buttons or back-to-top, and no control is left permanently underneath at the end of the page.
+
+No other section, image, colour, CTA or SEO setting changed.
+
+**Flow:**
+1. The browser sends `POST /api/enquiries` (same origin, JSON).
+2. The function validates the request, applies the rate limit, derives the submission ID and sends an HMAC-signed request to Apps Script.
+3. Apps Script verifies the signature, timestamp and single-use nonce, takes the lock and checks for a duplicate.
+4. It appends the row with status `Pending` and returns a signed confirmation.
+5. The function returns success, and the browser shows the thank-you message.
+6. The email is attempted after the save. Failures are retried by a 15-minute trigger, up to 5 attempts.
+
+**Setup:** see [`apps-script/README.md`](apps-script/README.md). It covers the spreadsheet ID, Script Properties, the secret, MailApp authorisation, the Web App deployment, the retry trigger and the Vercel variables.
+
+**Security controls:**
+- same-origin JSON only, an 8 KB body limit, and strict server-side validation;
+- a honeypot field and an allow-list of the 8 routes;
+- **Rate limits:**
+  - per IP, 5 per 10 minutes, in memory, plus optionally Upstash for a persistent limit;
+  - in Apps Script, shared across all requests: per IP hash, per phone and global.
+- idempotent submission IDs and a 10-minute duplicate window;
+- an HMAC request and response with a ±5-minute timestamp and replay protection;
+- a 15-second upstream timeout;
+- generic error messages, no personal data in logs, and no secrets in browser code;
+- formula-injection-safe plain-text cells.
+
+**Limitations:**
+- The in-memory limiter applies only within a single serverless instance; it is not a global limit. The Apps Script limits are global but depend on CacheService, which can evict entries early.
+- A rare duplicate email is possible; see the Apps Script README.
+- MailApp acceptance is not proof of inbox delivery.
+- The consent and privacy text under the form needs hospital approval.
+- The form adds no analytics or conversion tracking, and sends no personal data to any third party other than Google (the hospital's own Sheet and MailApp).

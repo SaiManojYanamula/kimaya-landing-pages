@@ -43,6 +43,7 @@
     <!-- Component CSS Overrides -->
     <link rel="stylesheet" href="../components/header/header.css">
     <link rel="stylesheet" href="../components/hero/hero.css">
+    <link rel="stylesheet" href="../components/hero/consultation-form.css">
     <link rel="stylesheet" href="../components/about/about.css">
     <link rel="stylesheet" href="../components/how-it-works/how-it-works.css">
     <link rel="stylesheet" href="../components/services/services.css">
@@ -138,6 +139,45 @@
                         <a href="tel:+919550001642" class="btn btn-secondary" data-action="call"><i class="isax isax-calendar-edit me-2"></i>Book Surgical Consultation</a>
                     </div>
                     <img src="../images/test.svg" alt="icon" class="banner-img">		
+                </div>
+
+                <!-- Consultation enquiry form (actions/enquiry.js → POST /api/enquiries) -->
+                <div class="kimaya-consult" id="consultation-form">
+                    <form class="kimaya-consult-form" novalidate aria-labelledby="kimaya-consult-title">
+                        <h2 class="kimaya-consult-title" id="kimaya-consult-title">Request a Confidential Consultation</h2>
+
+                        <div class="kimaya-consult-field">
+                            <label class="visually-hidden" for="kimaya-consult-name">Your Name</label>
+                            <i class="isax isax-user" aria-hidden="true"></i>
+                            <input type="text" id="kimaya-consult-name" name="name" placeholder="Your Name"
+                                   autocomplete="name" maxlength="80" required aria-required="true"
+                                   aria-describedby="kimaya-consult-name-error">
+                            <p class="kimaya-consult-error" id="kimaya-consult-name-error" hidden></p>
+                        </div>
+
+                        <div class="kimaya-consult-field">
+                            <label class="visually-hidden" for="kimaya-consult-phone">Phone Number</label>
+                            <i class="isax isax-call" aria-hidden="true"></i>
+                            <input type="tel" id="kimaya-consult-phone" name="phone" placeholder="Phone Number"
+                                   autocomplete="tel" inputmode="tel" maxlength="20" required aria-required="true"
+                                   aria-describedby="kimaya-consult-phone-error">
+                            <p class="kimaya-consult-error" id="kimaya-consult-phone-error" hidden></p>
+                        </div>
+
+                        <!-- Spam honeypot: hidden from people and assistive technology -->
+                        <div class="kimaya-consult-hp" aria-hidden="true">
+                            <label for="kimaya-consult-website">Website</label>
+                            <input type="text" id="kimaya-consult-website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <button type="submit" class="btn btn-secondary kimaya-consult-submit">
+                            <span class="kimaya-consult-submit-text">Request a Call Back</span>
+                        </button>
+
+                        <p class="kimaya-consult-status" role="status" aria-live="polite" hidden></p>
+
+                        <p class="kimaya-consult-consent">By submitting, you agree that Kimaya may contact you on this number about your consultation request. Your details are kept confidential and used only to respond to this enquiry.</p>
+                    </form>
                 </div>
             </div>
 
@@ -1158,6 +1198,7 @@
     <!-- Project Action & UI Handlers -->
     <script src="../actions/navigation.js"></script>
     <script src="../actions/booking.js"></script>
+    <script src="../actions/enquiry.js"></script>
     <script src="../actions/scroll-track.js"></script>
     <script src="../js/back-to-top.js"></script>
 
