@@ -137,6 +137,8 @@ A tracking quirk exists in production today. On desktop, `booking.js` intercepts
 
 ## 8. Future hospital-owned integrations (not created yet)
 
+**Added (2026-12-12):** Google Analytics 4 tag `G-HDRWRET6NG` (gtag.js), placed immediately after `<head>` in `index.html` and generated into all 8 pages, one tag per page. It is approved in `integrations.config.json` (`approvedIds`, `approvedHosts: googletagmanager.com`, `approvedCalls: gtag`). It records page views only. The consultation form sends nothing to it, and names and phone numbers never reach Google Analytics. Previous-vendor IDs remain blocked.
+
 To recreate equivalent measurement under **hospital-owned** accounts:
 1. Create a hospital-owned GTM container, plus a Google Ads account or confirmed hospital access to the existing one.
 2. Recreate: the Google tag, a Conversion Linker (this preserves `gclid`/`gbraid`/`wbraid`), a WhatsApp-click conversion and a call-click conversion. Consider firing the call conversion only for real `tel:` navigations (mobile), and recording desktop clicks as WhatsApp, to fix the quirk above.

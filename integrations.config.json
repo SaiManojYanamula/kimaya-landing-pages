@@ -1,6 +1,12 @@
 {
-  "_comment": "Hospital-owned tracking/submission integrations approved for this site. Empty during migration. Add an ID/host only after the hospital confirms account ownership. Previous-vendor IDs are hard-blocked in scripts/lib/integration-policy.js and cannot be approved here. See MIGRATION.md.",
-  "approvedIds": [],
-  "approvedHosts": [],
-  "approvedCalls": []
+  "_comment": "Hospital-owned tracking/submission integrations approved for this site. Add an ID/host only after the hospital confirms account ownership. Previous-vendor IDs are hard-blocked in scripts/lib/integration-policy.js and cannot be approved here. See MIGRATION.md.",
+  "approvedIds": [
+    "G-HDRWRET6NG"
+  ],
+  "approvedHosts": [
+    "googletagmanager.com"
+  ],
+  "approvedCalls": [
+    "gtag"
+  ]
 }
