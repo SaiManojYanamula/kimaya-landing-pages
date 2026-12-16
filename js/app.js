@@ -15,6 +15,7 @@
         { name: 'doctors', path: 'components/doctors/doctors.html' },
         { name: 'scrolling-images', path: 'components/scrolling-images/scrolling-images.html' },
         { name: 'testimonials', path: 'components/testimonials/testimonials.html' },
+        { name: 'bottom-consult', path: 'components/bottom-consult/bottom-consult.html' },
         { name: 'footer', path: 'components/footer/footer.html' }
     ];
 

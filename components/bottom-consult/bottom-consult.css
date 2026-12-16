@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Kimaya — Bottom consultation section (above the footer)
+   Scoped to .kimaya-callback-* and .kimaya-consult-bottom. The form itself
+   reuses the hero form styles (components/hero/consultation-form.css); the
+   rules below only keep it as a vertical card at every width (the hero's
+   992–1399px "strip" layout and floating behaviour do not apply here).
+   ========================================================================== */
+
+.kimaya-callback-section {
+    position: relative;
+    background: var(--primary-200, #FFF7F6);
+}
+
+.kimaya-callback-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    gap: 48px;
+    align-items: center;
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.kimaya-callback-intro {
+    margin-bottom: 0;
+    text-align: left;
+}
+
+.kimaya-callback-intro .section-title {
+    margin-top: 10px;
+}
+
+.kimaya-callback-intro p {
+    margin: 0;
+    color: #4B5563;
+}
+
+.kimaya-consult-bottom .kimaya-consult-form {
+    display: block;
+    padding: 24px 22px 18px;
+}
+
+.kimaya-consult-bottom .kimaya-consult-field {
+    margin-bottom: 12px;
+}
+
+.kimaya-consult-bottom .kimaya-consult-submit.btn {
+    width: 100%;
+    height: auto;
+    margin-top: 4px;
+}
+
+@media (max-width: 991px) {
+    .kimaya-callback-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        max-width: 560px;
+    }
+
+    .kimaya-callback-intro {
+        text-align: center;
+    }
+}

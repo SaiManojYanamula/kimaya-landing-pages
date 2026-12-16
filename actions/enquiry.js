@@ -203,14 +203,25 @@
  *  - >= 992px (desktop): once the hero is scrolled past, the same form card
  *    floats at the bottom-right of the screen; × minimises it to a small pill.
  * It is always the same single form, so typed data is never lost.
+ *  - While the bottom consultation section (above the footer) is on screen,
+ *    the floating card and the callback bar step aside, so two forms are never
+ *    shown on top of each other.
  */
 (function () {
     'use strict';
 
     var DESKTOP = window.matchMedia('(min-width: 992px)');
     var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var state = { pastHero: false, minimised: false };
-    var card, hero, launcher, closeBtn, placeholder;
+    var state = { pastHero: false, minimised: false, atBottomForm: false };
+    var card, hero, launcher, closeBtn, placeholder, bottomSection;
+
+    function bottomFormInView() {
+        // The root page (/) injects components at runtime, so look it up lazily.
+        if (!bottomSection) bottomSection = document.querySelector('.kimaya-callback-section');
+        if (!bottomSection) return false;
+        var r = bottomSection.getBoundingClientRect();
+        return r.top < window.innerHeight && r.bottom > 0;
+    }
 
     // The hero is its own stacking context (z-index:1), so a fixed card left
     // inside it would sit under later sections. While floating, the same node
@@ -234,7 +245,7 @@
     function render() {
         if (!card) return;
         var desktop = DESKTOP.matches;
-        var floating = desktop && state.pastHero && !state.minimised;
+        var floating = desktop && state.pastHero && !state.minimised && !state.atBottomForm;
 
         if (floating && !card.classList.contains('is-floating')) {
             // Keep the hero's layout unchanged when the card leaves the flow.
@@ -251,7 +262,7 @@
         }
         closeBtn.hidden = !floating;
 
-        var showLauncher = state.pastHero && (!desktop || state.minimised);
+        var showLauncher = state.pastHero && !state.atBottomForm && (!desktop || state.minimised);
         launcher.hidden = !showLauncher;
         launcher.classList.toggle('is-pill', desktop);
         document.body.classList.toggle('kimaya-consult-bar-on', showLauncher && !desktop);
@@ -304,9 +315,11 @@
 
         var onScroll = function () {
             var past = hero.getBoundingClientRect().bottom < 0;
-            if (past !== state.pastHero) {
-                state.pastHero = past;
+            var atBottom = bottomFormInView();
+            if (past !== state.pastHero || atBottom !== state.atBottomForm) {
                 if (!past) state.minimised = false;
+                state.pastHero = past;
+                state.atBottomForm = atBottom;
                 render();
             }
         };

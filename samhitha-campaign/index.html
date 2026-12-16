@@ -47,6 +47,7 @@
     <link rel="stylesheet" href="../components/header/header.css">
     <link rel="stylesheet" href="../components/hero/hero.css">
     <link rel="stylesheet" href="../components/hero/consultation-form.css">
+    <link rel="stylesheet" href="../components/bottom-consult/bottom-consult.css">
     <link rel="stylesheet" href="../components/about/about.css">
     <link rel="stylesheet" href="../components/how-it-works/how-it-works.css">
     <link rel="stylesheet" href="../components/services/services.css">
@@ -578,59 +579,85 @@
 <!-- Service Section End -->
 
         <!-- Chooseus Section -->
-<section class="whychoose-section-ten section">
+<section class="whychoose-section-ten section" aria-labelledby="why-kimaya-title">
     <div class="container">	
 
         <div class="section-header section-header-ten section-white text-center">
-            <div class="section-sub-title"><span class="sec-circle" aria-hidden="true"></span>Why Choose Us</div>
-            <h2 class="section-title">Why Patients Choose Dr. Samhitha</h2>
+            <div class="section-sub-title"><span class="sec-circle" aria-hidden="true"></span>Why Choose Kimaya</div>
+            <h2 class="section-title" id="why-kimaya-title">Why Choose Kimaya and Dr. Samhitha</h2>
         </div>
 
         <div class="row g-4">
 
-            <div class="col-lg-6 d-flex wow fadeInUp" data-wow-delay="0.2s" data-wow-duration="1s">
+            <div class="col-lg-4 col-md-6 d-flex wow fadeInUp" data-wow-delay="0.2s" data-wow-duration="1s">
                 <div class="choose-item-ten flex-fill">
                     <div class="choose-icon">
-                        <img src="../images/choose-05.svg" alt="icon" class="img-fluid">
+                        <i class="isax isax-user-tick" aria-hidden="true"></i>
                     </div>
                     <div>
-                        <h3 class="custom-title">Personalized Attention</h3>
+                        <h3 class="custom-title">Consult Dr. Samhitha Alukur</h3>
+                        <p>Senior gynecologist and fertility specialist at Kimaya Gynec & Fertility Center.</p>
+                    </div>
+                </div>
+            </div>
+            
+
+            <div class="col-lg-4 col-md-6 d-flex wow fadeInUp" data-wow-delay="0.2s" data-wow-duration="1s">
+                <div class="choose-item-ten flex-fill">
+                    <div class="choose-icon">
+                        <i class="isax isax-profile-circle" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <h3 class="custom-title">Personalised Attention</h3>
                         <p>Every consultation starts by understanding your individual concerns.</p>
                     </div>
                 </div>
             </div>
             
 
-            <div class="col-lg-6 d-flex wow fadeInUp" data-wow-delay="0.2s" data-wow-duration="1s">
+            <div class="col-lg-4 col-md-6 d-flex wow fadeInUp" data-wow-delay="0.2s" data-wow-duration="1s">
                 <div class="choose-item-ten flex-fill">
                     <div class="choose-icon">
-                        <img src="../images/choose-06.svg" alt="icon" class="img-fluid">
+                        <i class="isax isax-lovely" aria-hidden="true"></i>
                     </div>
                     <div>
                         <h3 class="custom-title">Comprehensive Women’s Care</h3>
-                        <p>Support across different stages of reproductive health.</p>
+                        <p>Support across different stages of reproductive health, including gynecology and fertility concerns.</p>
                     </div>
                 </div>
             </div>
             
 
-            <div class="col-lg-6 d-flex wow fadeInUp" data-wow-delay="0.2s" data-wow-duration="1s">
+            <div class="col-lg-4 col-md-6 d-flex wow fadeInUp" data-wow-delay="0.2s" data-wow-duration="1s">
                 <div class="choose-item-ten flex-fill">
                     <div class="choose-icon">
-                        <img src="../images/choose-07.svg" alt="icon" class="img-fluid">
+                        <i class="isax isax-messages-2" aria-hidden="true"></i>
                     </div>
                     <div>
                         <h3 class="custom-title">Clear Medical Guidance</h3>
-                        <p>Understand your diagnosis and available treatment options.</p>
+                        <p>Understand your diagnosis and the treatment options available to you.</p>
                     </div>
                 </div>
             </div>
             
 
-            <div class="col-lg-6 d-flex wow fadeInUp" data-wow-delay="0.2s" data-wow-duration="1s">
+            <div class="col-lg-4 col-md-6 d-flex wow fadeInUp" data-wow-delay="0.2s" data-wow-duration="1s">
                 <div class="choose-item-ten flex-fill">
                     <div class="choose-icon">
-                        <img src="../images/choose-08.svg" alt="icon" class="img-fluid">
+                        <i class="isax isax-security-user" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <h3 class="custom-title">Privacy and Respect</h3>
+                        <p>Your concerns are discussed confidentially, with dignity and respect.</p>
+                    </div>
+                </div>
+            </div>
+            
+
+            <div class="col-lg-4 col-md-6 d-flex wow fadeInUp" data-wow-delay="0.2s" data-wow-duration="1s">
+                <div class="choose-item-ten flex-fill">
+                    <div class="choose-icon">
+                        <i class="isax isax-calendar-tick" aria-hidden="true"></i>
                     </div>
                     <div>
                         <h3 class="custom-title">Continued Care</h3>
@@ -987,6 +1014,62 @@
 </div>
 </div>
 <!-- /FAQ Section -->
+
+        <!-- Bottom Consultation Section
+     Second instance of the hero consultation form: same fields, consent,
+     validation, honeypot and duplicate protection (actions/enquiry.js →
+     POST /api/enquiries). IDs are unique to this instance; the page is
+     recorded from the URL, exactly as for the hero form. -->
+<section class="kimaya-callback-section section" id="request-callback" aria-labelledby="kimaya-callback-heading">
+    <div class="container">
+        <div class="kimaya-callback-card">
+            <div class="kimaya-callback-intro section-header section-header-ten">
+                <div class="section-sub-title"><span class="sec-circle" aria-hidden="true"></span>Request a Call Back</div>
+                <h2 class="section-title" id="kimaya-callback-heading">Speak With Our Team</h2>
+                <p>Share your name and phone number, and our team will call you back to understand your concerns and help you arrange a consultation.</p>
+            </div>
+
+            <div class="kimaya-consult-bottom">
+                <form class="kimaya-consult-form" novalidate aria-labelledby="kimaya-callback-title">
+                    <h3 class="kimaya-consult-title" id="kimaya-callback-title">Request a Confidential Consultation</h3>
+
+                    <div class="kimaya-consult-field">
+                        <label class="visually-hidden" for="kimaya-callback-name">Your Name</label>
+                        <i class="isax isax-user" aria-hidden="true"></i>
+                        <input type="text" id="kimaya-callback-name" name="name" placeholder="Your Name"
+                               autocomplete="name" maxlength="80" required aria-required="true"
+                               aria-describedby="kimaya-callback-name-error">
+                        <p class="kimaya-consult-error" id="kimaya-callback-name-error" hidden></p>
+                    </div>
+
+                    <div class="kimaya-consult-field">
+                        <label class="visually-hidden" for="kimaya-callback-phone">Phone Number</label>
+                        <i class="isax isax-call" aria-hidden="true"></i>
+                        <input type="tel" id="kimaya-callback-phone" name="phone" placeholder="Phone Number"
+                               autocomplete="tel" inputmode="tel" maxlength="20" required aria-required="true"
+                               aria-describedby="kimaya-callback-phone-error">
+                        <p class="kimaya-consult-error" id="kimaya-callback-phone-error" hidden></p>
+                    </div>
+
+                    <!-- Spam honeypot: hidden from people and assistive technology -->
+                    <div class="kimaya-consult-hp" aria-hidden="true">
+                        <label for="kimaya-callback-website">Website</label>
+                        <input type="text" id="kimaya-callback-website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <button type="submit" class="btn btn-secondary kimaya-consult-submit">
+                        <span class="kimaya-consult-submit-text">Request a Call Back</span>
+                    </button>
+
+                    <p class="kimaya-consult-status" role="status" aria-live="polite" hidden></p>
+
+                    <p class="kimaya-consult-consent">By submitting, you agree that Kimaya may contact you on this number about your consultation request. Your details are kept confidential and used only to respond to this enquiry.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- /Bottom Consultation Section -->
 
         <!-- Footer -->
 <footer id="contact" class="kimaya-footer">

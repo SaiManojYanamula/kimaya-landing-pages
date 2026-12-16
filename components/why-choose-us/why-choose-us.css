@@ -1,2 +1,10 @@
 /* Why Choose Us Component Styles */
 /* Base styles provided by css/style.min.css (.whychoose-section-ten, etc.) */
+
+/* Why Choose Kimaya — icon-font icons in the existing round icon badge
+   (pink ring and tint from the theme, purple glyph as the brand secondary). */
+.whychoose-section-ten .choose-icon .isax {
+    font-size: 38px;
+    line-height: 1;
+    color: var(--secondary, #6E3D68);
+}

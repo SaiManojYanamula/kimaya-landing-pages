@@ -18,6 +18,7 @@ const components = [
     { name: 'why-choose-us', path: 'components/why-choose-us/why-choose-us.html' },
     { name: 'scrolling-images', path: 'components/scrolling-images/scrolling-images.html' },
     { name: 'testimonials', path: 'components/testimonials/testimonials.html' },
+    { name: 'bottom-consult', path: 'components/bottom-consult/bottom-consult.html' },
     { name: 'footer', path: 'components/footer/footer.html' }
 ];
 
@@ -351,17 +352,21 @@ function compileStaticPages({ write = true, log = true } = {}) {
         if (item.whyChooseUs && item.whyChooseUs.points) {
             // Heading
             html = html.replace(
-                /<h2 class="section-title">Why Families Trust Us<\/h2>/i,
-                `<h2 class="section-title">${item.whyChooseUs.heading}</h2>`
+                /<h2 class="section-title" id="why-kimaya-title">Why Choose Kimaya for Fertility Care<\/h2>/i,
+                `<h2 class="section-title" id="why-kimaya-title">${item.whyChooseUs.heading}</h2>`
             );
 
             // Rebuild choose-us points grid
             const chooseIcons = ['images/choose-05.svg', 'images/choose-06.svg', 'images/choose-07.svg', 'images/choose-08.svg'];
+            // A point may name an iconsax icon ("icon": "user-tick"); otherwise
+            // the original illustrated icons are used in turn.
             const pointsHtml = item.whyChooseUs.points.map((pt, idx) => `
-            <div class="col-lg-6 d-flex wow fadeInUp" data-wow-delay="0.2s" data-wow-duration="1s">
+            <div class="col-lg-4 col-md-6 d-flex wow fadeInUp" data-wow-delay="0.2s" data-wow-duration="1s">
                 <div class="choose-item-ten flex-fill">
                     <div class="choose-icon">
-                        <img src="${chooseIcons[idx % chooseIcons.length]}" alt="icon" class="img-fluid">
+                        ${pt.icon
+                            ? `<i class="isax isax-${pt.icon}" aria-hidden="true"></i>`
+                            : `<img src="${chooseIcons[idx % chooseIcons.length]}" alt="icon" class="img-fluid">`}
                     </div>
                     <div>
                         <h3 class="custom-title">${pt.title}</h3>

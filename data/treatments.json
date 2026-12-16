@@ -95,23 +95,37 @@
       ]
     },
     "whyChooseUs": {
-      "heading": "Why Women Choose Kimaya",
+      "heading": "Why Choose Kimaya for MTP Care",
       "points": [
         {
+          "icon": "security-user",
           "title": "Confidential Care",
-          "description": "Your privacy and dignity remain a priority throughout your consultation."
+          "description": "Your privacy and dignity are respected throughout your consultation."
         },
         {
+          "icon": "user-tick",
           "title": "Experienced Gynecology Care",
-          "description": "Receive professional evaluation and appropriate medical guidance."
+          "description": "Consult Dr. Samhitha Alukur, senior gynecologist at Kimaya."
         },
         {
-          "title": "Personalized Approach",
-          "description": "Every patient’s circumstances and medical needs are different."
+          "icon": "clipboard-text",
+          "title": "Personalised Medical Guidance",
+          "description": "Advice is based on your medical evaluation, health and individual circumstances."
         },
         {
-          "title": "Compassionate Support",
-          "description": "Respectful, non-judgmental care throughout your consultation."
+          "icon": "heart",
+          "title": "Non-Judgemental Support",
+          "description": "Respectful, compassionate care in a private setting."
+        },
+        {
+          "icon": "messages-2",
+          "title": "Clear Information",
+          "description": "We explain the medically appropriate options for you, so you can make an informed decision."
+        },
+        {
+          "icon": "call",
+          "title": "Easy to Reach",
+          "description": "Call or WhatsApp our team, or request a confidential call back using the form on this page."
         }
       ]
     },
@@ -252,23 +266,37 @@
       ]
     },
     "whyChooseUs": {
-      "heading": "Why Families Trust Us",
+      "heading": "Why Choose Kimaya for Fertility Care",
       "points": [
         {
-          "title": "Advanced Fertility Care",
-          "description": "Evidence-based evaluation and treatment planning."
+          "icon": "user-tick",
+          "title": "Fertility Specialist-Led Care",
+          "description": "Your care is guided by Dr. Samhitha Alukur, fertility specialist and gynecologist at Kimaya."
         },
         {
-          "title": "Experienced Specialists",
-          "description": "Care guided by qualified fertility professionals."
+          "icon": "clipboard-text",
+          "title": "Personalised Treatment Plans",
+          "description": "Recommendations are based on your evaluation, medical history and family-building goals."
         },
         {
-          "title": "Personalized Care Protocols",
-          "description": "Recommendations tailored to individual circumstances."
+          "icon": "routing-2",
+          "title": "Evaluation to Treatment Planning",
+          "description": "From your first evaluation, we explain the options suitable for you and the next steps."
         },
         {
-          "title": "Compassionate Emotional Support",
-          "description": "Supportive care throughout the fertility journey."
+          "icon": "messages-2",
+          "title": "Clear Guidance at Every Step",
+          "description": "We explain each test and decision in simple terms, so you know what comes next."
+        },
+        {
+          "icon": "heart",
+          "title": "Compassionate Support",
+          "description": "Respectful, supportive care throughout your fertility journey."
+        },
+        {
+          "icon": "call",
+          "title": "Easy to Reach",
+          "description": "Call or WhatsApp our team, or request a call back using the form on this page."
         }
       ]
     },
@@ -426,21 +454,35 @@
       ]
     },
     "whyChooseUs": {
-      "heading": "Why Women Trust Us for Fibroid Care",
+      "heading": "Why Choose Kimaya for Fibroid Care",
       "points": [
         {
+          "icon": "document-text-1",
           "title": "Detailed Diagnosis",
-          "description": "Treatment begins with understanding your condition."
+          "description": "Treatment begins with understanding your symptoms, scan findings and medical history."
         },
         {
-          "title": "Personalized Care",
-          "description": "No two fibroid cases are exactly the same."
+          "icon": "profile-2user",
+          "title": "Specialist Team",
+          "description": "Fibroid care with Dr. Samhitha Alukur, gynecologist, and Dr. Juhul Patel, advanced laparoscopic pelvic surgeon."
         },
         {
+          "icon": "clipboard-text",
+          "title": "Personalised Treatment Options",
+          "description": "Options are discussed based on the size and position of your fibroids and your symptoms."
+        },
+        {
+          "icon": "heart-tick",
           "title": "Fertility-Conscious Planning",
-          "description": "Future pregnancy goals are considered when relevant."
+          "description": "Future pregnancy goals are considered when planning treatment, where relevant."
         },
         {
+          "icon": "messages-2",
+          "title": "Clear Guidance",
+          "description": "We explain each option and what to expect, so you can decide with confidence."
+        },
+        {
+          "icon": "calendar-tick",
           "title": "Continued Support",
           "description": "Guidance from diagnosis through treatment and follow-up."
         }
@@ -588,23 +630,37 @@
       ]
     },
     "whyChooseUs": {
-      "heading": "Why Patients Trust Us for Surgical Care",
+      "heading": "Why Choose Kimaya for Hysterectomy",
       "points": [
         {
+          "icon": "document-text-1",
           "title": "Detailed Evaluation",
-          "description": "Understand your condition before deciding on surgery."
+          "description": "Understand your condition and the available options before deciding on surgery."
         },
         {
-          "title": "Experienced Surgical Team",
-          "description": "Gynecological and laparoscopic expertise, subject to verified credentials."
+          "icon": "profile-2user",
+          "title": "Specialist Surgical Team",
+          "description": "Surgical care with Dr. Juhul Patel, advanced laparoscopic pelvic surgeon, and Dr. Samhitha Alukur, gynecologist."
         },
         {
-          "title": "Personalized Surgical Planning",
-          "description": "Treatment selected according to individual medical needs."
+          "icon": "clipboard-text",
+          "title": "Personalised Surgical Planning",
+          "description": "The approach is chosen according to your diagnosis and individual medical needs."
         },
         {
+          "icon": "routing-2",
+          "title": "Minimally Invasive Options",
+          "description": "Where suitable, laparoscopic surgery may be an option. Your surgeon will advise whether it is right for you."
+        },
+        {
+          "icon": "messages-2",
+          "title": "Clear Guidance",
+          "description": "We explain the procedure, preparation and what to expect, and answer your questions."
+        },
+        {
+          "icon": "calendar-tick",
           "title": "Recovery Support",
-          "description": "Guidance before and after treatment."
+          "description": "Guidance before and after treatment, including follow-up care."
         }
       ]
     },
@@ -762,23 +818,37 @@
       ]
     },
     "whyChooseUs": {
-      "heading": "Why Women Trust Us for Fibroid Care",
+      "heading": "Why Choose Kimaya for Myomectomy",
       "points": [
         {
+          "icon": "heart-tick",
           "title": "Uterus-Preserving Focus",
-          "description": "Evaluate suitable treatment options while considering reproductive goals."
+          "description": "Myomectomy removes fibroids while preserving the uterus, and planning considers your reproductive goals."
         },
         {
-          "title": "Advanced Surgical Care",
-          "description": "Appropriate surgical techniques based on the individual condition."
+          "icon": "profile-2user",
+          "title": "Specialist Surgical Team",
+          "description": "Surgical care with Dr. Juhul Patel, advanced laparoscopic pelvic surgeon, and Dr. Samhitha Alukur, gynecologist."
         },
         {
-          "title": "Personalized Treatment",
-          "description": "Treatment planning based on fibroid characteristics and symptoms."
+          "icon": "clipboard-text",
+          "title": "Personalised Treatment",
+          "description": "Planning is based on the number, size and position of your fibroids and your symptoms."
         },
         {
+          "icon": "routing-2",
+          "title": "Appropriate Surgical Approach",
+          "description": "The technique is chosen for your individual condition, including laparoscopic options where suitable."
+        },
+        {
+          "icon": "messages-2",
+          "title": "Clear Guidance",
+          "description": "We explain each option and what to expect, so you can decide with confidence."
+        },
+        {
+          "icon": "calendar-tick",
           "title": "Continued Support",
-          "description": "Care from initial evaluation through recovery."
+          "description": "Care from initial evaluation through recovery and follow-up."
         }
       ]
     },
@@ -931,21 +1001,35 @@
       ]
     },
     "whyChooseUs": {
-      "heading": "Why Patients Choose Dr. Samhitha",
+      "heading": "Why Choose Kimaya and Dr. Samhitha",
       "points": [
         {
-          "title": "Personalized Attention",
+          "icon": "user-tick",
+          "title": "Consult Dr. Samhitha Alukur",
+          "description": "Senior gynecologist and fertility specialist at Kimaya Gynec & Fertility Center."
+        },
+        {
+          "icon": "profile-circle",
+          "title": "Personalised Attention",
           "description": "Every consultation starts by understanding your individual concerns."
         },
         {
+          "icon": "lovely",
           "title": "Comprehensive Women’s Care",
-          "description": "Support across different stages of reproductive health."
+          "description": "Support across different stages of reproductive health, including gynecology and fertility concerns."
         },
         {
+          "icon": "messages-2",
           "title": "Clear Medical Guidance",
-          "description": "Understand your diagnosis and available treatment options."
+          "description": "Understand your diagnosis and the treatment options available to you."
         },
         {
+          "icon": "security-user",
+          "title": "Privacy and Respect",
+          "description": "Your concerns are discussed confidentially, with dignity and respect."
+        },
+        {
+          "icon": "calendar-tick",
           "title": "Continued Care",
           "description": "Guidance beyond the first consultation when follow-up is required."
         }
@@ -1093,23 +1177,37 @@
       ]
     },
     "whyChooseUs": {
-      "heading": "Why Women Trust Kimaya",
+      "heading": "Why Choose Kimaya for Women’s Health",
       "points": [
         {
+          "icon": "lovely",
           "title": "Comprehensive Gynecology Care",
-          "description": "Care for a broad range of women’s health concerns."
+          "description": "Care for a broad range of women’s health concerns at every stage of life."
         },
         {
-          "title": "Personalized Treatment",
-          "description": "Plans tailored to your symptoms and medical needs."
+          "icon": "profile-2user",
+          "title": "Specialist Team",
+          "description": "Consult Dr. Samhitha Alukur, gynecologist and fertility specialist, and Dr. Juhul Patel, advanced laparoscopic pelvic surgeon."
         },
         {
-          "title": "Experienced Specialists",
-          "description": "Professional gynecological evaluation and guidance."
+          "icon": "clipboard-text",
+          "title": "Personalised Treatment",
+          "description": "Plans tailored to your symptoms, medical history and needs."
         },
         {
-          "title": "Compassionate Support",
-          "description": "Patient-focused care in a comfortable environment."
+          "icon": "security-user",
+          "title": "Privacy and Comfort",
+          "description": "Your concerns are discussed confidentially in a respectful environment."
+        },
+        {
+          "icon": "messages-2",
+          "title": "Clear Guidance",
+          "description": "We explain each option and what to expect, so you can decide with confidence."
+        },
+        {
+          "icon": "call",
+          "title": "Easy to Reach",
+          "description": "Call or WhatsApp our team, or request a call back using the form on this page."
         }
       ]
     },
